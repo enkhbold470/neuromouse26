@@ -26,7 +26,9 @@ VIEWS = (argv[2] if len(argv) > 2 else "hero,top").split(",")
 SAMPLES = int(argv[3]) if len(argv) > 3 else 128
 RX, RY = map(int, (argv[4] if len(argv) > 4 else "1600x1200").split("x"))
 SCENE = argv[5] if len(argv) > 5 else "maze"
-MASK_RGB = (0.010, 0.060, 0.330)   # linear; JLCPCB-like blue soldermask
+# linear RGB for the soldermask, picked by the colour kicad-cli wrote
+MASK_RGB = {"green": (0.004, 0.085, 0.030), "blue": (0.010, 0.060, 0.330),
+            "black": (0.008, 0.008, 0.009), "red": (0.30, 0.012, 0.010)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -60,7 +62,7 @@ MATS = {
     "ceramic":    principled("mlcc", (0.30, 0.20, 0.10), 0.55),
     "white":      principled("white_plastic", (0.80, 0.80, 0.78), 0.45),
     "nylon":      principled("nylon", (0.78, 0.74, 0.60), 0.6),
-    "pcb_blue":   principled("pcb_blue", (0.005, 0.045, 0.32), 0.28, 0.0, **{"Coat Weight": 0.4}),
+    "pcb_blue":   principled("pcb_blue", (0.004, 0.030, 0.26), 0.38, 0.0, **{"Coat Weight": 0.15}),
     "pcb_dark":   principled("pcb_dark", (0.012, 0.013, 0.013), 0.30, 0.0, **{"Coat Weight": 0.4}),
     "pcb_green":  principled("pcb_green", (0.004, 0.11, 0.03), 0.28, 0.0, **{"Coat Weight": 0.4}),
     "clear":      principled("clear_epoxy", (0.95, 0.97, 1.0), 0.03, 0.0,
@@ -69,22 +71,58 @@ MATS = {
     "led_window": principled("led_diffuser", (0.95, 0.88, 0.55), 0.35, 0.0,
                              **{"Transmission Weight": 0.4}),
     "rubber":     principled("rubber", (0.022, 0.022, 0.022), 0.85),
+    # the robot as built: sleeves, printed mount, battery, wiring
+    "heatshrink": principled("heatshrink", (0.014, 0.014, 0.014), 0.5),
+    "paint_black": principled("black_paint", (0.008, 0.008, 0.008), 0.9),
+    "pla_green":  principled("pla_green", (0.030, 0.330, 0.045), 0.45),
+    "lipo":       principled("lipo_foil", (0.62, 0.63, 0.65), 0.22, 1.0, **{"Coat Weight": 0.8}),
+    "wire_red":   principled("wire_red", (0.55, 0.015, 0.010), 0.35),
+    "wire_black": principled("wire_black", (0.010, 0.010, 0.010), 0.35),
+    "wire_white": principled("wire_white", (0.75, 0.75, 0.74), 0.35),
+    "wire_blue":  principled("wire_blue", (0.010, 0.040, 0.50), 0.35),
+    "wire_green": principled("wire_green", (0.008, 0.22, 0.07), 0.35),
+    "wire_yellow": principled("wire_yellow", (0.75, 0.42, 0.015), 0.35),
     # KiCad board layers
     "k_copper":   principled("copper_under_mask", (0.95, 0.62, 0.40), 0.35, 1.0),
     "k_pads":     principled("hasl", (0.82, 0.82, 0.84), 0.22, 1.0),
     "k_silk":     principled("silkscreen", (0.85, 0.85, 0.83), 0.6),
     "k_board":    principled("fr4", (0.40, 0.36, 0.20), 0.6),
 }
-mask = principled("soldermask", MASK_RGB, 0.25, 0.0, **{"Coat Weight": 0.5, "Alpha": 0.88})
-MATS["k_mask"] = mask
+
+def crinkle(mat, scale, strength):
+    """Bump the surface with noise: the foil of the battery, the floor."""
+    nt = mat.node_tree
+    noise = nt.nodes.new("ShaderNodeTexNoise")
+    noise.inputs["Scale"].default_value = scale
+    noise.inputs["Detail"].default_value = 8.0
+    bump = nt.nodes.new("ShaderNodeBump")
+    bump.inputs["Strength"].default_value = strength
+    nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
+    nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+
+
+crinkle(MATS["lipo"], 18.0, 0.15)
 
 KEYS = sorted([k for k in MATS if not k.startswith("k_")], key=len, reverse=True)
 
 
+def mask_family(r, g, b):
+    if max(r, g, b) < 0.12:
+        return "black"
+    if r > g and r > b:
+        return "red"
+    return "green" if g >= b else "blue"
+
+
 def kicad_key(color, alpha):
     r, g, b = color[:3]
-    if alpha < 0.95 and b > r:
-        return "k_mask"
+    if alpha < 0.95:
+        fam = mask_family(r, g, b)
+        if fam not in MASK_MATS:
+            MASK_MATS[fam] = principled("soldermask_" + fam, MASK_RGB[fam], 0.38, 0.0,
+                                        **{"Coat Weight": 0.15, "Alpha": 0.93})
+        MATS["k_mask_" + fam] = MASK_MATS[fam]
+        return "k_mask_" + fam
     if abs(r - 0.70) < 0.03 and abs(g - 0.61) < 0.03 and b < 0.05:
         return "k_copper"
     if abs(r - 0.5) < 0.02 and abs(g - 0.5) < 0.02 and abs(b - 0.5) < 0.02:
@@ -96,6 +134,7 @@ def kicad_key(color, alpha):
     return None
 
 
+MASK_MATS = {}
 unmatched = set()
 for o in meshes:
     base = re.sub(r"\.\d{3}$", "", o.name)
@@ -143,14 +182,7 @@ if SCENE == "maze":
     # AAMC maze: 180 mm cells, 12 mm walls 50 mm high, white with red tops,
     # on a black textured floor.  Units are metres (glTF).
     floor = principled("maze_floor", (0.012, 0.012, 0.013), 0.92)
-    nt = floor.node_tree
-    noise = nt.nodes.new("ShaderNodeTexNoise")
-    noise.inputs["Scale"].default_value = 900.0
-    noise.inputs["Detail"].default_value = 8.0
-    bump = nt.nodes.new("ShaderNodeBump")
-    bump.inputs["Strength"].default_value = 0.35
-    nt.links.new(noise.outputs["Fac"], bump.inputs["Height"])
-    nt.links.new(bump.outputs["Normal"], nt.nodes["Principled BSDF"].inputs["Normal"])
+    crinkle(floor, 900.0, 0.35)
     wall = principled("maze_wall", (0.80, 0.80, 0.78), 0.55)
     cap = principled("maze_wall_top", (0.55, 0.02, 0.02), 0.5)
     add_box("floor", ctr.x - 0.6, ctr.x + 0.6, ctr.y - 0.6, ctr.y + 0.6, floor_z - 0.002, floor_z, floor)
@@ -184,6 +216,7 @@ def area(name, loc, energy, sz):
     sc.collection.objects.link(o)
     o.location = loc
     o.rotation_euler = (ctr - mathutils.Vector(loc)).to_track_quat("-Z", "Y").to_euler()
+    return o
 
 
 s = size
@@ -191,7 +224,7 @@ LIGHT = float(argv[6]) if len(argv) > 6 else 1.0   # overall light scale
 area("key", (ctr.x - s * 0.8, ctr.y + s * 1.0, ctr.z + s * 1.7), 1.6 * LIGHT, s * 1.4)
 area("fill", (ctr.x + s * 1.4, ctr.y - s * 0.3, ctr.z + s * 1.0), 0.45 * LIGHT, s * 1.8)
 area("rim", (ctr.x + s * 0.3, ctr.y - s * 1.6, ctr.z + s * 1.1), 0.9 * LIGHT, s * 1.0)
-area("top", (ctr.x, ctr.y, ctr.z + s * 2.5), 0.6 * LIGHT, s * 2.0)
+top_light = area("top", (ctr.x, ctr.y, ctr.z + s * 2.5), 0.6 * LIGHT, s * 2.0)
 
 sc.render.engine = "CYCLES"
 try:
@@ -241,6 +274,9 @@ for v in VIEWS:
         dist = (s * 0.5) / math.tan(vfov / 2) * 0.95
     target = ctr.copy()
     cam.location = target + d * dist
+    # a camera straight above would see the top light mirrored in every
+    # glossy face (soldermask, foil): leave it out of that view
+    top_light.hide_render = (v == "top")
     if v == "top":
         cam.rotation_euler = (0, 0, 0)
     else:

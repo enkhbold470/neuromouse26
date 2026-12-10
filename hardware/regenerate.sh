@@ -68,7 +68,7 @@ TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
 echo "== 3D models (CadQuery)"
-"$CQ_PYTHON" "$V1/3d/make_models.py" "$TMP/3dmodels" "$TMP/models.json" "$TMP/drivetrain.step"
+"$CQ_PYTHON" "$V1/3d/make_models.py" "$TMP/3dmodels" "$TMP/models.json" "$TMP/robot-parts.step"
 mkdir -p "$V1/kicad/3dmodels"
 for f in "$V1/kicad/3dmodels"/*.step; do   # drop models no footprint uses any more
   [ -e "$f" ] && [ ! -e "$TMP/3dmodels/$(basename "$f")" ] && rm -f "$f"
@@ -78,24 +78,31 @@ for f in "$TMP/3dmodels"/*.step; do
 done
 
 echo "== V1 (ESP32-S3, AAMC 2026)"
-convert_board "$V1/kicad" neuromouse26-v1 v1-aamc-3rd-place-ucla PCB1 Blue \
+convert_board "$V1/kicad" neuromouse26-v1 v1-aamc-3rd-place-ucla PCB1 Green \
   "NeuroMouse26 V1 PCB (AAMC 2026 season)" 1 "$TMP/models.json"
 
 echo "== v2-apec (STM32F405, work in progress)"
 convert_board "$HERE/v2-apec-wip/kicad" neuromouse26-v2 v2-apec PCB2 Blue \
   "NeuroMouse26 v2-apec, STM32F405 (work in progress)" 2
 
-# Board STEP in the EasyEDA frame (drill origin), joined with the drive train.
+# The robot as built: the board STEP in the EasyEDA frame (drill origin), joined
+# with the parts make_models.py draws (motors, mount, battery, wiring, ...).
+# Parts the design has but the robot never had fitted are left out.
 # The committed STEP carries the board and parts; pads, tracks, pours, mask
 # and silkscreen make it 75 MB, so that version is only built for renders.
+NOT_FITTED="USB1"   # the USB-C footprint is bare on the robot
+fitted_refs() {
+  sed -n 's/.*(property "Reference" "\([^"]*\)".*/\1/p' "$V1/kicad/neuromouse26-v1.kicad_pcb" |
+    grep -vxF -e "$NOT_FITTED" | sort -u | paste -sd, -
+}
 step_board() {   # out.step [extra kicad-cli options]
   local out="$1"; shift
-  "$KICAD_CLI" pcb export step --force --subst-models --no-unspecified --drill-origin "$@" \
-    -o "$out" "$V1/kicad/neuromouse26-v1.kicad_pcb" >/dev/null
+  "$KICAD_CLI" pcb export step --force --subst-models --no-unspecified --drill-origin \
+    --component-filter "$(fitted_refs)" "$@" -o "$out" "$V1/kicad/neuromouse26-v1.kicad_pcb" >/dev/null
 }
 echo "== V1 STEP assembly"
 step_board "$TMP/board.step"
-"$CQ_PYTHON" "$V1/3d/assemble.py" "$TMP/board.step" "$TMP/drivetrain.step" "$TMP/neuromouse26-v1.step" >/dev/null
+"$CQ_PYTHON" "$V1/3d/assemble.py" "$TMP/board.step" "$TMP/robot-parts.step" "$TMP/neuromouse26-v1.step" >/dev/null
 install_step "$TMP/neuromouse26-v1.step" "$V1/3d/neuromouse26-v1.step"
 ls -l "$V1/3d/neuromouse26-v1.step"
 
@@ -106,7 +113,7 @@ if [ "${1:-}" = "--renders" ]; then
     --background opaque -o "$TMP/kicad-top.png" "$V1/kicad/neuromouse26-v1.kicad_pcb" >/dev/null
   mv -f "$TMP/kicad-top.png" "$V1/renders/kicad-top.png"
   step_board "$TMP/board-full.step" --include-pads --include-tracks --include-zones --include-silkscreen --include-soldermask
-  "$CQ_PYTHON" "$V1/3d/assemble.py" "$TMP/board-full.step" "$TMP/drivetrain.step" "$TMP/full.step" >/dev/null
+  "$CQ_PYTHON" "$V1/3d/assemble.py" "$TMP/board-full.step" "$TMP/robot-parts.step" "$TMP/full.step" >/dev/null
   "$CQ_PYTHON" "$ROOT/tools/render/step2glb.py" "$TMP/full.step" "$TMP/full.glb"
   "$BLENDER" -b -P "$ROOT/tools/render/render_glb.py" -- "$TMP/full.glb" "$V1/renders/neuromouse26-v1" \
     hero,top,side,low "${SAMPLES:-256}" 1600x1200 maze

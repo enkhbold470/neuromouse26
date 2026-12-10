@@ -2,13 +2,13 @@
 
 The boards were drawn in EasyEDA Pro. This folder holds that project as
 exported, KiCad 10 projects converted from it, fabrication files, a 3D model
-of the assembled V1 robot, and renders.
+of the V1 robot as it was built, and renders.
 
-![V1 PCB, rendered](v1-aamc-2026/renders/neuromouse26-v1_hero.jpg)
+![V1 robot, rendered](v1-aamc-2026/renders/neuromouse26-v1_hero.jpg)
 
 | Board | What it is |
 |---|---|
-| **V1 PCB**, [`v1-aamc-2026/`](v1-aamc-2026/) | The custom ESP32-S3 board from the AAMC 2026 season (`v1-aamc-3rd-place-ucla` in the EasyEDA project). ESP32-S3-WROOM-1, DRV8833 and MPU-6500 breakout boards, 6 × SFH4545 emitters, 6 × TEFT4300 phototransistors, 8 × WS2812B, buzzer, USB-C, QS-1205 buck module. It has no OLED: the OLED, and the run that placed 3rd, were on the V2.0 protoboard robot in the [main README](../README.md#the-mouse). |
+| **V1 PCB**, [`v1-aamc-2026/`](v1-aamc-2026/) | The custom ESP32-S3 board from the AAMC 2026 season (`v1-aamc-3rd-place-ucla` in the EasyEDA project). ESP32-S3-WROOM-1, DRV8833 and MPU-6500 breakout boards, 6 × SFH4545 emitters, 6 × TEFT4300 phototransistors, 8 × WS2812B, buzzer, QS-1205 buck module, and a USB-C footprint left unfitted on the robot. Green soldermask. It has no OLED: the OLED, and the run that placed 3rd, were on the V2.0 protoboard robot in the [main README](../README.md#the-mouse). |
 | **v2-apec**, [`v2-apec-wip/`](v2-apec-wip/) | The next board, STM32F405. Work in progress: KiCad files only, DRC findings still open (below). Not the V2.0 protoboard. |
 
 ## Files
@@ -16,17 +16,17 @@ of the assembled V1 robot, and renders.
 ```
 hardware/
 ├── easyeda/micromouse26.epro2        EasyEDA Pro project: the source of truth for both boards
-├── regenerate.sh                     rebuilds everything below from the .epro2
+├── regenerate.sh                     rebuilds the KiCad projects, 3D models and renders from the .epro2
 ├── v1-aamc-2026/
 │   ├── fabrication/
-│   │   ├── gerber-easyeda.zip        Gerbers + drill files as EasyEDA exported them
+│   │   ├── gerber-easyeda.zip        Gerbers + drill files as EasyEDA exported them (not regenerated)
 │   │   ├── bom.csv                   BOM, JLCPCB columns, with LCSC part numbers
 │   │   └── cpl.csv                   pick-and-place (JLCPCB CPL format)
 │   ├── kicad/                        KiCad 10 project: schematic, PCB, symbol + footprint libs, 3D models
 │   ├── 3d/
-│   │   ├── neuromouse26-v1.step      board + parts + motors + wheels (8 MB)
-│   │   ├── make_models.py            CadQuery: every part model and the drive train
-│   │   └── assemble.py               joins the KiCad board STEP and the drive train
+│   │   ├── neuromouse26-v1.step      the robot: board, parts, motors, mount, battery, wiring (11 MB)
+│   │   ├── make_models.py            CadQuery: every part model, and the robot parts off the board
+│   │   └── assemble.py               joins the KiCad board STEP and those parts
 │   └── renders/                      Blender renders, KiCad render, before/after
 └── v2-apec-wip/kicad/                KiCad 10 project (schematic, PCB, libs)
 ```
@@ -71,7 +71,7 @@ How close the conversion is, checked with `kicad-cli`:
 | Unrouted connections | 0 | 0 |
 | Schematic ↔ PCB parity (DRC) | clean | clean |
 | Same pads on the same nets as the EasyEDA board | 294 / 294 pins | 403 / 403 pins |
-| DRC | RF_EMIT and IMU-SCL tracks 0.1012 mm apart in 3 places (rule 0.102 mm), 3 starved thermals, 1 courtyard overlap (U11/U4) | 19 copper-to-edge, 6 hole clearance, 2 clearance, 1 starved thermal, 1 dangling via |
+| DRC | RF_EMIT and IMU-SCL tracks 0.1012 mm apart in 2 places (rule 0.102 mm), 3 starved thermals, 1 courtyard overlap (U11/U4) | 19 copper-to-edge, 6 hole clearance, 2 clearance, 1 starved thermal, 1 dangling via |
 | ERC | 3 power pins not driven (no PWR_FLAG), 10 off-grid wire ends, 1 open wire stub | 5 power pins not driven |
 
 The DRC and ERC findings are in the design itself, not added by the
@@ -80,52 +80,73 @@ design rules are EasyEDA's JLCPCB two-layer rules (6 mil clearance, 4 mil
 track to track in `*.kicad_dru`).
 
 Against EasyEDA's own Gerbers, at 20 pixels per mm, the V1 copper, mask and
-paste layers differ in 8–14 % of their pixels, mostly along the edges of
+paste layers differ in 6–14 % of their pixels, mostly along the edges of
 features and in how the pours connect to pads. The silkscreen has the same
 amount of ink (within about 1 %) in the same places; the stroke font differs.
 
 ## 3D model and renders
 
-The EasyEDA STEP export shows the parts as rough placeholders: the DRV8833
-breakout is a white block, the emitters are black bullets, and there are no
-motors or wheels.
+The model is the V1 robot as it was built, matched to a photo of it: green
+board, every IR emitter and detector in black heat-shrink, matte black over
+the two front arcs where the sensors lie, the N20 motors on top of the stem in
+a green 3D-printed mount, black tyres on white hubs, the taped 2S LiPo on its
+leads to H6/H7, and the encoder wires crossing to H8/H12. USB1 is left out
+because it was never fitted.
+
+The EasyEDA STEP export showed the parts as rough placeholders: the DRV8833
+breakout as a white block, the emitters as black bullets, and no motors or
+wheels.
 
 ![Before and after](v1-aamc-2026/renders/before-after.jpg)
 
 `make_models.py` builds every part from its datasheet dimensions with
-CadQuery (clear SFH4545 lenses, dark IR-filter TEFT4300s, the DRV8833,
-MPU-6500 and QS-1205 breakout boards on their pin headers, the ESP32-S3 module
-with its shield and antenna) and the KiCad footprints point at those models.
-The models are written for this repository and are MIT licensed like the rest
-of it.
+CadQuery (SFH4545 and TEFT4300 in their sleeves, the DRV8833, MPU-6500 and
+QS-1205 breakout boards on their pin headers, the ESP32-S3 module with its
+shield and antenna) and the KiCad footprints point at those models. It also
+draws what is on the robot but not on the board: motors, mount, encoder
+boards, wheels, battery, wiring, and the front skid. The models are written
+for this repository and are MIT licensed like the rest of it.
 
-The drive train is **illustrative**: the EasyEDA project does not contain it.
-Two N20 gear motors hang from the four 2.9 mm holes in the stem in aluminium
-straps, with 33.4 mm wheels (`WHEEL_DIAMETER` in `include/PinConfig.h`). A
-two-wheeled mouse needs a front skid, and the board has no hole for one, so the
-model shows a glued-on skid under the nose.
+The parts off the board come from the photo, not from a drawing: the
+EasyEDA project does not hold them. Positions are measured at about 10 px per
+mm and are good to a millimetre or two. The wheels are 33.4 mm
+(`WHEEL_DIAMETER` in `include/PinConfig.h`). The mount's shape below the
+battery, the skid under the nose, and the wire runs are inferred.
 
 ## Regenerating
 
 ```bash
-hardware/regenerate.sh             # KiCad projects, 3D models, STEP, KiCad render
-hardware/regenerate.sh --renders   # and the Blender renders (a few minutes)
+hardware/regenerate.sh             # KiCad projects, 3D models, STEP
+hardware/regenerate.sh --renders   # and the KiCad and Blender renders (a few minutes)
 ```
 
 It needs KiCad 10 (`kicad-cli` and the Python that ships with it), Python 3,
 a Python with CadQuery (`CQ_PYTHON=...`, e.g. `uv venv && uv pip install
 cadquery`), and Blender 4 or later for `--renders` (`BLENDER=...`). The
 converters are in [`tools/easyeda2kicad/`](../tools/easyeda2kicad/) and the
-render scripts in [`tools/render/`](../tools/render/).
+render scripts in [`tools/render/`](../tools/render/). Each output is built in
+a temporary folder and replaces the old one only when its build succeeded; a
+STEP file that describes the same model as the committed one is left alone.
 
 To change the boards, edit them in EasyEDA Pro, export the whole project as
-an `.epro2` file over `easyeda/micromouse26.epro2`, and run the script. If you would rather work in KiCad from now on, edit the KiCad
-projects directly and stop regenerating them.
+an `.epro2` file over `easyeda/micromouse26.epro2`, and run the script. If you
+would rather work in KiCad from now on, edit the KiCad projects directly and
+stop regenerating them.
+
+The script does not touch `fabrication/`: those are EasyEDA's own outputs.
+After changing the V1 board, export them again from EasyEDA Pro (Gerber, BOM
+and pick-and-place, all for `PCB1`), put the Gerber zip in place of
+`gerber-easyeda.zip`, and turn the two spreadsheets into the CSVs:
+
+```bash
+python3 tools/easyeda2kicad/easyeda_fab.py hardware/easyeda/micromouse26.epro2 PCB1 \
+  BOM.xlsx PickAndPlace.xlsx hardware/v1-aamc-2026/fabrication
+```
 
 ## What is not kept, and why
 
 Of the EasyEDA exports, the single-board `ProDoc` file is a subset of the
 project file and was dropped. The BOM and pick-and-place `.xlsx` files became
 the CSVs above. The 24 MB STEP export is replaced by the generated
-`neuromouse26-v1.step`, which has real part models and is a third of the
-size.
+`neuromouse26-v1.step`, which has real part models and the parts off the
+board, at under a third of the size.
