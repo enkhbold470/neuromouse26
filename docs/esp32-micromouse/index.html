@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to Build an ESP32 Micromouse: NeuroMouse26 Build Guide</title>
+  <meta name="description" content="Build an ESP32-S3 micromouse step by step: parts list, pin map, DRV8833 motors, PCNT encoders, IR wall sensors, gyro, position PID and flood-fill maze solving, from a robot that placed 3rd at AAMC 2026.">
+  <link rel="canonical" href="https://enkhbold470.github.io/neuromouse26/esp32-micromouse/">
+  <meta name="theme-color" content="#081116">
+  <meta name="author" content="Enkhbold Ganbold, Yu Hong (Elijah) Chen">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+  <link rel="stylesheet" href="../style.css">
+
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NeuroMouse26">
+  <meta property="og:title" content="How to Build an ESP32 Micromouse">
+  <meta property="og:description" content="Parts, pin map, motor control, encoders, IR sensors, gyro, PID and flood fill: the build guide for NeuroMouse26, an open-source ESP32-S3 micromouse.">
+  <meta property="og:url" content="https://enkhbold470.github.io/neuromouse26/esp32-micromouse/">
+  <meta property="og:image" content="https://enkhbold470.github.io/neuromouse26/images/web/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="How to Build an ESP32 Micromouse">
+  <meta name="twitter:description" content="The build guide for NeuroMouse26, an open-source ESP32-S3 micromouse that placed 3rd at AAMC 2026.">
+  <meta name="twitter:image" content="https://enkhbold470.github.io/neuromouse26/images/web/social-card.jpg">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "TechArticle",
+        "headline": "How to build an ESP32 micromouse",
+        "description": "A build guide for NeuroMouse26, an open-source ESP32-S3 micromouse: parts, pin map, motor control, encoders, IR sensors, gyro, position PID and flood-fill maze solving.",
+        "image": "https://enkhbold470.github.io/neuromouse26/images/web/social-card.jpg",
+        "datePublished": "2026-12-10",
+        "dateModified": "2026-12-10",
+        "author": [
+          {"@type": "Person", "name": "Enkhbold Ganbold", "url": "https://github.com/enkhbold470"},
+          {"@type": "Person", "name": "Yu Hong (Elijah) Chen"}
+        ],
+        "mainEntityOfPage": "https://enkhbold470.github.io/neuromouse26/esp32-micromouse/",
+        "about": {"@id": "https://enkhbold470.github.io/neuromouse26/#code"},
+        "proficiencyLevel": "Intermediate",
+        "keywords": "ESP32 micromouse, ESP32-S3 micromouse, how to build a micromouse, micromouse flood fill, micromouse PID, DRV8833, N20 motor encoder, PCNT encoder"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "NeuroMouse26", "item": "https://enkhbold470.github.io/neuromouse26/"},
+          {"@type": "ListItem", "position": 2, "name": "ESP32 micromouse build guide", "item": "https://enkhbold470.github.io/neuromouse26/esp32-micromouse/"}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Primary">
+      <a class="wordmark" href="../">NeuroMouse26</a>
+      <div class="nav-links">
+        <a href="../#how-it-works">How it works</a>
+        <a href="../#hardware">Hardware</a>
+        <a href="./" aria-current="page">Build guide</a>
+        <a href="../#faq">FAQ</a>
+        <a class="button small star-button" href="https://github.com/enkhbold470/neuromouse26">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+          Star<span class="star-count" data-stars hidden></span>
+        </a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap">
+    <article class="article">
+      <p class="breadcrumbs"><a href="../">NeuroMouse26</a> / Build guide</p>
+      <p class="eyebrow">ESP32 micromouse build guide</p>
+      <h1>How to build an ESP32 micromouse</h1>
+      <p class="byline">By Enkhbold Ganbold and Yu Hong (Elijah) Chen · based on NeuroMouse26, 3rd overall at AAMC 2026</p>
+
+      <p>Most open-source micromice run on STM32 chips. This guide shows how we built one on an <strong>ESP32-S3</strong> instead, and how it held up in a full 16×16 contest maze. Everything below matches the code in the <a href="https://github.com/enkhbold470/neuromouse26">NeuroMouse26 repository</a>, so you can read the guide and the source side by side.</p>
+
+      <figure>
+        <img src="../images/web/v2-top-down-1200.webp" srcset="../images/web/v2-top-down-640.webp 640w, ../images/web/v2-top-down-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="1600" alt="NeuroMouse26 ESP32-S3 micromouse on protoboard, seen from above" fetchpriority="high">
+        <figcaption>NeuroMouse26 V2.0: an ESP32-S3 dev board, two N20 motors, four IR pairs, an MPU-6500 and an OLED on protoboard.</figcaption>
+      </figure>
+
+      <nav class="toc" aria-label="Contents">
+        <strong>Contents</strong>
+        <ol>
+          <li><a href="#why-esp32">Why an ESP32-S3</a></li>
+          <li><a href="#parts">Parts and pin map</a></li>
+          <li><a href="#motors">Motors and the DRV8833</a></li>
+          <li><a href="#encoders">Encoders with PCNT</a></li>
+          <li><a href="#ir-sensors">IR wall sensors</a></li>
+          <li><a href="#gyro">Gyro and heading</a></li>
+          <li><a href="#motion">Motion control</a></li>
+          <li><a href="#flood-fill">Flood-fill maze solving</a></li>
+          <li><a href="#flash">Build, flash and test</a></li>
+          <li><a href="#lessons">Lessons from the contest</a></li>
+        </ol>
+      </nav>
+
+      <h2 id="why-esp32">Why an ESP32-S3 for a micromouse</h2>
+      <p>A micromouse needs to count wheel encoder pulses without missing any, drive two motors with PWM, read four analog sensors quickly, and talk to a gyro, all inside a fast control loop. The ESP32-S3 does each of these with dedicated hardware:</p>
+      <ul>
+        <li><strong>PCNT</strong> (pulse counter) decodes both quadrature encoders in hardware at 4× resolution, so no encoder interrupts compete with the control loop.</li>
+        <li><strong>LEDC</strong> generates the motor PWM on any pin.</li>
+        <li><strong>ADC</strong> channels read the four IR phototransistors.</li>
+        <li><strong>I²C</strong> carries the gyro and the OLED on one shared bus.</li>
+        <li>A <strong>240 MHz dual-core</strong> Xtensa LX7 leaves plenty of headroom for a 200 Hz control loop, plus Bluetooth LE for a phone remote.</li>
+      </ul>
+      <p>It is also cheap, sold on ready-made dev boards, and programmable with Arduino on PlatformIO, which made fast iteration easy.</p>
+
+      <h2 id="parts">Parts list and pin map</h2>
+      <table>
+        <thead><tr><th scope="col">Part</th><th scope="col">What we used</th><th scope="col">Notes</th></tr></thead>
+        <tbody>
+          <tr><td>Microcontroller</td><td>ESP32-S3-WROOM dev board</td><td>Arduino 2.x core on PlatformIO</td></tr>
+          <tr><td>Motors</td><td>2 × GA-N20, 1:30, 500 RPM at 6 V</td><td>Magnetic encoder, 7 CPR on the motor shaft</td></tr>
+          <tr><td>Motor driver</td><td>DRV8833 dual H-bridge</td><td>One channel per motor</td></tr>
+          <tr><td>Wall sensors</td><td>4 × SFH4545 + TEFT4300</td><td>Narrow 950 nm emitter and phototransistor pairs</td></tr>
+          <tr><td>Gyro</td><td>MPU-6500</td><td>I²C address 0x68</td></tr>
+          <tr><td>Display</td><td>0.96" SSD1306 OLED</td><td>I²C address 0x3C, same bus as the gyro</td></tr>
+          <tr><td>Battery</td><td>300 mAh 2S LiPo</td><td>7.4 V nominal, read through a divider</td></tr>
+          <tr><td>Input / output</td><td>Linear key switch, buzzer, WS2812 LED</td><td>Menu, chimes and status</td></tr>
+        </tbody>
+      </table>
+      <p>The ESP32-S3 pin assignments from <a href="https://github.com/enkhbold470/neuromouse26/blob/main/include/PinConfig.h"><code>PinConfig.h</code></a>:</p>
+      <table>
+        <thead><tr><th scope="col">Signal</th><th scope="col">GPIO</th><th scope="col">Signal</th><th scope="col">GPIO</th></tr></thead>
+        <tbody>
+          <tr><td>Left motor IN1 / IN2</td><td>18 / 17</td><td>Right motor IN3 / IN4</td><td>15 / 16</td></tr>
+          <tr><td>DRV8833 SLEEP</td><td>41</td><td>Battery sense (ADC)</td><td>5</td></tr>
+          <tr><td>Left encoder A / B</td><td>21 / 14</td><td>Right encoder A / B</td><td>38 / 39</td></tr>
+          <tr><td>IR receivers LF / L / R / RF</td><td>4 / 10 / 7 / 1</td><td>IR emitters LF / L / R / RF</td><td>13 / 47 / 11 / 46</td></tr>
+          <tr><td>I²C SDA / SCL</td><td>8 / 9</td><td>Button / buzzer</td><td>42 / 40</td></tr>
+          <tr><td>WS2812 data</td><td>3</td><td>Onboard RGB LED</td><td>48</td></tr>
+        </tbody>
+      </table>
+      <p>The custom PCB version (V1) is in <a href="https://github.com/enkhbold470/neuromouse26/tree/main/hardware"><code>hardware/</code></a> as KiCad 10 and EasyEDA projects, with Gerbers, a JLCPCB BOM and pick-and-place file, and a STEP model.</p>
+
+      <h2 id="motors">Motors and the DRV8833</h2>
+      <p>Each N20 motor gets one DRV8833 channel. Driving forward puts PWM on one input and holds the other low (fast decay). Braking puts half duty on both inputs (slow decay), which stops the wheel quickly without locking it hard.</p>
+      <div class="callout"><p><strong>Motor not moving?</strong> The DRV8833's SLEEP pin is active low. If it floats after reset, the driver ignores every PWM signal. Drive it high in <code>setup()</code> before anything else.</p></div>
+      <p>We run the PWM at <strong>200 Hz with 10-bit resolution</strong>. On this DRV8833 and N20 chassis, 200 Hz gave the most torque to break the motors free from a standstill. Every stiction floor and speed cap in <code>Tuning.h</code> derives from one master knob, <code>BASE_BREAKAWAY_PWM</code>: the smallest duty that gets the robot rolling. If you change the frequency, measure it again.</p>
+
+      <h2 id="encoders">Encoders with the ESP32-S3 PCNT</h2>
+      <p>The N20 motors carry small magnetic quadrature encoders. <a href="https://github.com/enkhbold470/neuromouse26/blob/main/include/MicromouseEncoderPCNT.h"><code>MicromouseEncoderPCNT.h</code></a> sets up one PCNT unit per wheel to count every edge of both channels (4× decoding) in hardware, so counts are never missed even while the CPU is busy.</p>
+      <p>Do not trust the wheel diameter for distance. Measure it: push the robot straight along 15 cells, read the tick counts, and divide. On NeuroMouse26 that gave <code>CELL_TICKS = 1373</code> ticks per 180 mm cell. The two wheels never match exactly, so the right count is scaled by a measured <code>RIGHT_ENC_SCALE</code> (1.0028 on our robot), and all right-wheel distance math goes through one wrapper.</p>
+
+      <h2 id="ir-sensors">IR wall sensors</h2>
+      <p>Four emitter and receiver pairs face their walls straight on: two look forward (LF, RF) and two look sideways (L, R). Each reading is <em>differential</em>: read the receiver with the emitter off, switch the emitter on, read again, and subtract. Room light appears in both reads and cancels out, which matters in a contest hall full of lights and camera flashes.</p>
+      <p>The side sensors decide whether a wall is present and keep the mouse centred. The front pair also feeds a per-centimetre lookup table that estimates the distance to the wall ahead, used to square up in dead ends.</p>
+
+      <figure>
+        <img src="../images/web/v2-oled-ir-test-1200.webp" srcset="../images/web/v2-oled-ir-test-640.webp 640w, ../images/web/v2-oled-ir-test-1200.webp 1200w" sizes="(max-width: 820px) 100vw, 780px" width="1200" height="1600" loading="lazy" alt="OLED on the ESP32 micromouse showing the IR test screen with LF, RF, L, R readings and front distance in millimetres">
+        <figcaption>The OLED IR test screen: raw readings for all four sensors and the estimated front distance.</figcaption>
+      </figure>
+
+      <h2 id="gyro">Gyro and heading</h2>
+      <p>The MPU-6500 gives the yaw rate. Two details made it reliable:</p>
+      <ul>
+        <li><strong>Low-pass filter at 41 Hz</strong> (DLPF setting 3), which rejects vibration from the PWM-driven motors.</li>
+        <li><strong>Bias calibration before every run.</strong> The robot sits still for a moment, measures the gyro's zero offset, and subtracts it. Integrating the corrected rate gives the heading used for turns and for holding straight lines.</li>
+      </ul>
+
+      <h2 id="motion">Motion control: phases, trapezoids and PID</h2>
+      <p>Every move is a short script of phases (at most eight) built by <a href="https://github.com/enkhbold470/neuromouse26/blob/main/include/Planner.h"><code>Planner.h</code></a>. A position-PID core runs each phase at 200 Hz, timed with <code>micros()</code> and never with <code>delay()</code>.</p>
+      <h3>Straight moves</h3>
+      <p>Straights follow a trapezoidal speed profile: speed up at a fixed acceleration, cruise, then slow down to stop exactly at the target.</p>
+      <pre><code>v_accel = sqrt(2 · a · distance_done)
+v_decel = sqrt(2 · a · distance_left)
+v       = min(v_accel, v_cruise, v_decel)</code></pre>
+      <p>While driving straight, a steering bias is added to one wheel and taken from the other. It is the sum of three corrections:</p>
+      <ul>
+        <li><strong>Gyro yaw hold</strong>: steer back toward the heading at the start of the phase.</li>
+        <li><strong>IR centering</strong>: compare the side readings to their calibrated values, weighted by how sure we are that each wall exists.</li>
+        <li><strong>Encoder balance</strong>: correct any difference between left and right distance.</li>
+      </ul>
+      <h3>Turns and dead ends</h3>
+      <p>Turns are spot turns: the wheels spin in opposite directions and a PID loop closes on the gyro angle. The robot always brakes to a full stop before turning, so rotation never starts with leftover speed. In a dead end it creeps forward until both front sensors read the calibrated wall distance, turns 180°, reverses 2 cm at low speed, then drives one cell out. Starting the turn from a known distance to the wall keeps it centred in the cell.</p>
+
+      <h2 id="flood-fill">Flood-fill maze solving</h2>
+      <p>The maze is a 16×16 grid; the goal is the four centre cells. <a href="https://github.com/enkhbold470/neuromouse26/blob/main/include/MicromouseMaze.h"><code>MicromouseMaze.h</code></a> implements flood fill as a breadth-first search:</p>
+      <ol>
+        <li>Give the goal cells distance 0.</li>
+        <li>Spread outward one cell at a time. A cell gets its neighbour's distance plus one, but only through openings with no known wall.</li>
+        <li>At each step the mouse senses the walls around it, stores them, refloods, and moves to the open neighbour with the smallest distance.</li>
+      </ol>
+      <p>When several neighbours tie, NeuroMouse26 prefers going straight, then left, then right, then turning around, and it adds a penalty to cells it has already visited, so it explores new ground instead of circling. If the flood can't reach the goal at all, the mouse stops and reports that it is boxed in.</p>
+      <p>When the mouse reaches the centre, it saves the 256-cell wall map to the ESP32's non-volatile storage (NVS). The <strong>fast run</strong> loads that map, plans the whole route without sensing, and merges each run of straight cells into a single trapezoidal move. Instead of braking at every cell, it speeds up along the whole corridor.</p>
+
+      <h2 id="flash">Build, flash and test</h2>
+      <p>Install <a href="https://platformio.org/">PlatformIO</a>, then:</p>
+      <pre><code>git clone https://github.com/enkhbold470/neuromouse26.git
+cd neuromouse26
+pio run -e main -t upload     # build and flash the robot firmware
+pio device monitor            # serial at 115200 baud</code></pre>
+      <p>Test one subsystem at a time before running the maze. Each test is its own PlatformIO environment:</p>
+      <table>
+        <thead><tr><th scope="col">Command</th><th scope="col">Checks</th></tr></thead>
+        <tbody>
+          <tr><td><code>pio run -e encoder-test -t upload</code></td><td>PCNT tick counts and wheel RPM</td></tr>
+          <tr><td><code>pio run -e imu-turn -t upload</code></td><td>Gyro bias and yaw</td></tr>
+          <tr><td><code>pio run -e sensor-cal -t upload</code></td><td>IR sensor calibration</td></tr>
+          <tr><td><code>pio run -e wall-follow-pcnt -t upload</code></td><td>Drivetrain on its own, no maze solver</td></tr>
+          <tr><td><code>pio run -e batt-volt -t upload</code></td><td>Battery voltage divider</td></tr>
+          <tr><td><code>pio run -e ws2812b -t upload</code></td><td>Status LED</td></tr>
+          <tr><td><code>pio run -e ble-test -t upload</code></td><td>Bluetooth LE link</td></tr>
+        </tbody>
+      </table>
+      <p>On the robot, the OLED menu (scrolled with a rotary encoder, selected with the button) runs Explore, Fast Run, the encoder and IR tests, a Bluetooth remote-control mode, and clears the saved maze. The gyro calibrates itself before every run. Keep <code>TELEMETRY = false</code> in <code>Tuning.h</code> for real runs: serial printing slows the control loop.</p>
+
+      <h2 id="lessons">Lessons from the contest</h2>
+      <ul>
+        <li><strong>Iterate faster than you design.</strong> Our custom PCB took a week per revision. The protoboard robot that placed could be rewired in fifteen minutes.</li>
+        <li><strong>Practise on a full-size maze if you can.</strong> We practised on a 6×3 foam-board maze. On a 16×16 maze, small distance errors add up over thirty cells, so measure <code>CELL_TICKS</code> carefully.</li>
+        <li><strong>Put a screen on the robot.</strong> At AAMC you get a few minutes between runs. The OLED showed the maze, IR values, PID state and battery with no laptop: plug in, read, go again.</li>
+        <li><strong>Start the fast run slow.</strong> Begin with a low cruise speed, confirm the route, then raise it from the menu one step at a time.</li>
+      </ul>
+
+      <section class="star-band" aria-labelledby="guide-star-title">
+        <div>
+          <h2 id="guide-star-title">Found this useful?</h2>
+          <p>Star NeuroMouse26 on GitHub so other builders can find an ESP32 micromouse that has been tested at a contest, and open an issue if something here is unclear.</p>
+        </div>
+        <div class="actions">
+          <a class="button" href="https://github.com/enkhbold470/neuromouse26">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+            Star on GitHub<span class="star-count" data-stars hidden></span>
+          </a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="wrap footer">
+    <a class="wordmark" href="../">NeuroMouse26</a>
+    <p>Open-source ESP32-S3 micromouse · MIT License</p>
+    <p><a href="https://github.com/enkhbold470/neuromouse26">GitHub</a> · <a href="../">Home</a> · <a href="https://www.youtube.com/watch?v=2M4ZANPrZ4s">Video</a></p>
+  </footer>
+
+  <script src="../stars.js" defer></script>
+</body>
+</html>

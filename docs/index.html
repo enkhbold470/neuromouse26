@@ -3,139 +3,319 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>NeuroMouse26 — Open-Source ESP32-S3 Micromouse</title>
-  <meta name="description" content="NeuroMouse26 is an award-winning open-source ESP32-S3 Micromouse with flood-fill BFS, position-PID control, IR sensing, and 4× encoders.">
+  <title>NeuroMouse26: Open-Source ESP32-S3 Micromouse Robot</title>
+  <meta name="description" content="NeuroMouse26 is an open-source ESP32-S3 micromouse that placed 3rd overall at AAMC 2026. Firmware, KiCad PCB, BOM and a build guide for a flood-fill maze-solving robot.">
   <link rel="canonical" href="https://enkhbold470.github.io/neuromouse26/">
+  <meta name="theme-color" content="#081116">
+  <meta name="author" content="Enkhbold Ganbold, Yu Hong (Elijah) Chen">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="preload" as="image" href="images/web/v2-in-maze-1200.webp" imagesrcset="images/web/v2-in-maze-640.webp 640w, images/web/v2-in-maze-1200.webp 1200w" imagesizes="(max-width: 860px) 100vw, 440px" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
+
   <meta property="og:type" content="website">
-  <meta property="og:title" content="NeuroMouse26 — Open-Source ESP32-S3 Micromouse">
-  <meta property="og:description" content="Podium-tested, open-source Micromouse firmware and build documentation.">
+  <meta property="og:site_name" content="NeuroMouse26">
+  <meta property="og:title" content="NeuroMouse26: Open-Source ESP32-S3 Micromouse Robot">
+  <meta property="og:description" content="An open-source ESP32-S3 micromouse that placed 3rd overall at AAMC 2026: firmware, KiCad hardware and a build guide.">
   <meta property="og:url" content="https://enkhbold470.github.io/neuromouse26/">
-  <meta property="og:image" content="https://enkhbold470.github.io/neuromouse26/images/20260523_204208.jpg">
+  <meta property="og:image" content="https://enkhbold470.github.io/neuromouse26/images/web/social-card.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="NeuroMouse26, an open-source ESP32-S3 micromouse robot">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NeuroMouse26: Open-Source ESP32-S3 Micromouse Robot">
+  <meta name="twitter:description" content="An open-source ESP32-S3 micromouse that placed 3rd overall at AAMC 2026.">
+  <meta name="twitter:image" content="https://enkhbold470.github.io/neuromouse26/images/web/social-card.jpg">
+
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareSourceCode",
-    "name": "NeuroMouse26",
-    "alternateName": "NeuroMouse26 V2.0",
-    "description": "NeuroMouse26 is an award-winning open-source Micromouse robotics project built on the ESP32-S3. It autonomously explores and solves a 16×16 maze using flood-fill BFS, position-PID motion control, infrared wall sensing, and 4× quadrature encoder decoding; the robot placed 3rd overall at the 2026 All America Micromouse Contest at UCLA IEEE.",
-    "url": "https://enkhbold470.github.io/neuromouse26/",
-    "codeRepository": "https://github.com/enkhbold470/neuromouse26",
-    "license": "https://opensource.org/license/mit",
-    "programmingLanguage": ["C++", "Python", "JavaScript"],
-    "runtimePlatform": "ESP32-S3 with Arduino and PlatformIO",
-    "version": "2.0.0",
-    "datePublished": "2026-05-24",
-    "author": [
-      {"@type": "Person", "name": "Enkhbold Ganbold"},
-      {"@type": "Person", "name": "Yu Hong (Elijah) Chen"}
-    ],
-    "keywords": "Micromouse, ESP32-S3, flood-fill BFS, position PID, quadrature encoder, robotics"
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://enkhbold470.github.io/neuromouse26/#website",
+        "name": "NeuroMouse26",
+        "url": "https://enkhbold470.github.io/neuromouse26/",
+        "inLanguage": "en"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "@id": "https://enkhbold470.github.io/neuromouse26/#code",
+        "name": "NeuroMouse26",
+        "alternateName": ["NeuroMouse26 ESP32 Micromouse", "NeuroMouse26 V2.0"],
+        "description": "Open-source firmware and hardware for an ESP32-S3 micromouse robot. It explores and solves a 16×16 maze with flood-fill BFS, position-PID motion control, infrared wall sensing and 4× quadrature encoder decoding. It placed 3rd overall at the 2026 All America Micromouse Contest at UCLA IEEE.",
+        "url": "https://enkhbold470.github.io/neuromouse26/",
+        "codeRepository": "https://github.com/enkhbold470/neuromouse26",
+        "license": "https://opensource.org/license/mit",
+        "programmingLanguage": ["C++", "Python", "JavaScript"],
+        "runtimePlatform": "ESP32-S3 with Arduino and PlatformIO",
+        "image": "https://enkhbold470.github.io/neuromouse26/images/web/social-card.jpg",
+        "datePublished": "2026-05-24",
+        "author": [
+          {"@type": "Person", "name": "Enkhbold Ganbold", "url": "https://github.com/enkhbold470"},
+          {"@type": "Person", "name": "Yu Hong (Elijah) Chen"}
+        ],
+        "award": "3rd place overall, All America Micromouse Contest 2026",
+        "keywords": "ESP32 micromouse, ESP32-S3 micromouse, micromouse robot, open-source micromouse, flood fill, maze solving robot, position PID, quadrature encoder, PlatformIO, KiCad",
+        "sameAs": ["https://github.com/enkhbold470/neuromouse26", "https://www.youtube.com/watch?v=2M4ZANPrZ4s"]
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://enkhbold470.github.io/neuromouse26/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is a micromouse?",
+            "acceptedAnswer": {"@type": "Answer", "text": "A micromouse is a small autonomous robot that explores an unknown maze, usually 16×16 cells of 18 cm, finds a route from its start corner to the centre goal, and then races that route as fast as it can. Contests such as the All America Micromouse Contest score the fastest run."}
+          },
+          {
+            "@type": "Question",
+            "name": "Can you build a micromouse with an ESP32?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes. NeuroMouse26 runs on an ESP32-S3: its PCNT peripheral decodes both wheel encoders in hardware, its LEDC peripheral drives the motors, and a 200 Hz position-PID loop runs in the main loop. Most open-source micromice use STM32 chips; NeuroMouse26 is an ESP32-S3 micromouse that placed 3rd overall at AAMC 2026."}
+          },
+          {
+            "@type": "Question",
+            "name": "Which maze-solving algorithm does NeuroMouse26 use?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Flood fill. A breadth-first search computes each cell's distance to the centre goal from the walls seen so far. The robot moves to the neighbour with the lowest distance, preferring straight, then left, then right, and adds a penalty for cells it has already visited. The wall map is saved to the ESP32's flash so a later fast run can skip sensing."}
+          },
+          {
+            "@type": "Question",
+            "name": "What parts does an ESP32 micromouse need?",
+            "acceptedAnswer": {"@type": "Answer", "text": "NeuroMouse26 uses an ESP32-S3-WROOM, two GA-N20 1:30 gear motors with magnetic encoders, a DRV8833 motor driver, four SFH4545 infrared emitters with TEFT4300 phototransistors, an MPU-6500 gyro, a 0.96 inch SSD1306 OLED, a buzzer, a push button and a 300 mAh 2S LiPo battery."}
+          },
+          {
+            "@type": "Question",
+            "name": "Is NeuroMouse26 open source?",
+            "acceptedAnswer": {"@type": "Answer", "text": "Yes, under the MIT License. The GitHub repository has the firmware, test sketches, KiCad and EasyEDA hardware files, Gerbers, a BOM, a STEP model and the build documentation."}
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
 <body>
-  <header class="hero">
-    <nav aria-label="Primary">
-      <a class="wordmark" href="#top">NeuroMouse26</a>
-      <div>
-        <a href="#technology">Technology</a>
-        <a href="#build">Build</a>
-        <a href="https://github.com/enkhbold470/neuromouse26/blob/main/docs/00_INDEX.md">Docs</a>
-        <a class="button small" href="https://github.com/enkhbold470/neuromouse26">GitHub</a>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="wrap nav" aria-label="Primary">
+      <a class="wordmark" href="./">NeuroMouse26</a>
+      <div class="nav-links">
+        <a href="#how-it-works">How it works</a>
+        <a href="#hardware">Hardware</a>
+        <a href="esp32-micromouse/">Build guide</a>
+        <a href="#faq">FAQ</a>
+        <a class="button small star-button" href="https://github.com/enkhbold470/neuromouse26">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+          Star<span class="star-count" data-stars hidden></span>
+        </a>
       </div>
     </nav>
-    <div id="top" class="hero-grid">
-      <div>
-        <p class="eyebrow">3rd place overall · AAMC 2026</p>
-        <h1>NeuroMouse26</h1>
-        <p class="lede">NeuroMouse26 is an award-winning open-source Micromouse robotics project built on the ESP32-S3. It autonomously explores and solves a 16×16 maze using flood-fill BFS, position-PID motion control, infrared wall sensing, and 4× quadrature encoder decoding; the robot placed 3rd overall at the 2026 All America Micromouse Contest at UCLA IEEE.</p>
-        <div class="actions">
-          <a class="button" href="https://github.com/enkhbold470/neuromouse26">Explore the source</a>
-          <a class="button ghost" href="https://www.youtube.com/watch?v=2M4ZANPrZ4s">Watch the competition run</a>
-        </div>
-      </div>
-      <figure>
-        <img src="images/20260523_204208.jpg" alt="NeuroMouse26 robot positioned beside a Micromouse maze wall" width="1200" height="900">
-        <figcaption>The hand-built V2.0 competition chassis.</figcaption>
-      </figure>
-    </div>
   </header>
 
-  <main>
-    <section aria-labelledby="result-title" class="result">
-      <div class="stat"><strong>3rd</strong><span>overall at AAMC 2026</span></div>
-      <div>
-        <p class="eyebrow">Competition proven</p>
-        <h2 id="result-title">From exploration to fast run</h2>
-        <p>NeuroMouse26 mapped the full 16×16 competition maze, saved its wall map, and replayed an optimized route. The project is independent and is not affiliated with or endorsed by IEEE, UCLA, or the AAMC organizers.</p>
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">3rd place overall · AAMC 2026 · UCLA IEEE</p>
+        <h1 id="hero-title">NeuroMouse26 <span>the open-source ESP32 micromouse</span></h1>
+        <p class="lede">A maze-solving robot built on the ESP32-S3. It explores an unknown 16×16 maze with flood fill, remembers every wall, then races the shortest route it found. The firmware, the hardware files and the build notes are all on GitHub under the MIT License.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/enkhbold470/neuromouse26">
+            <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+            Star on GitHub<span class="star-count" data-stars hidden></span>
+          </a>
+          <a class="button ghost" href="esp32-micromouse/">Read the build guide</a>
+        </div>
       </div>
+      <figure class="hero-photo">
+        <img src="images/web/v2-in-maze-1200.webp" srcset="images/web/v2-in-maze-640.webp 640w, images/web/v2-in-maze-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 440px" width="1200" height="1600" alt="Top-down photo of the NeuroMouse26 ESP32-S3 micromouse inside a maze cell, with its OLED showing live infrared readings" fetchpriority="high">
+        <figcaption>NeuroMouse26 V2.0 in a maze cell. The OLED shows live IR readings.</figcaption>
+      </figure>
     </section>
 
-    <section id="technology" aria-labelledby="technology-title">
-      <p class="eyebrow">Technical stack</p>
-      <h2 id="technology-title">Small robot, complete navigation stack</h2>
-      <div class="cards">
-        <article><span>01</span><h3>Plan</h3><p>Flood-fill BFS explores a 16×16 maze and computes a route to the classical center goal.</p></article>
-        <article><span>02</span><h3>Sense</h3><p>Four infrared channels detect front and side walls with ambient-subtracted readings.</p></article>
-        <article><span>03</span><h3>Control</h3><p>Position-PID motion, IR centering, and MPU-6500 yaw feedback execute each phase.</p></article>
-        <article><span>04</span><h3>Measure</h3><p>ESP32-S3 PCNT hardware decodes magnetic quadrature encoders at 4× resolution.</p></article>
-      </div>
+    <section class="wrap facts" aria-label="Key facts">
+      <dl>
+        <div><dt>Placed</dt><dd>3rd overall</dd><dd class="sub">AAMC 2026, UCLA IEEE</dd></div>
+        <div><dt>Brain</dt><dd>ESP32-S3</dd><dd class="sub">dual-core, 240 MHz</dd></div>
+        <div><dt>Maze</dt><dd>16 × 16</dd><dd class="sub">flood-fill BFS</dd></div>
+        <div><dt>Control loop</dt><dd>200 Hz</dd><dd class="sub">position PID + gyro</dd></div>
+      </dl>
     </section>
 
-    <section class="media" aria-labelledby="runs-title">
-      <div>
-        <p class="eyebrow">See it move</p>
-        <h2 id="runs-title">Explore. Learn. Accelerate.</h2>
-        <p>The fast-run planner fuses consecutive straight cells into one trapezoidal motion profile, while the wall map persists in ESP32 nonvolatile storage between runs.</p>
-      </div>
+    <section id="runs" class="wrap section" aria-labelledby="runs-title">
+      <p class="eyebrow">See it run</p>
+      <h2 id="runs-title">Explore, learn, then race</h2>
+      <p class="section-lede">At AAMC 2026 the first attempt mapped an unknown 16×16 maze cell by cell and reached the centre in 180.5 seconds. After that, the fast run loads the saved map and joins every straight corridor into one long acceleration.</p>
       <div class="run-grid">
-        <figure><img src="images/maze_explore.gif" alt="NeuroMouse26 autonomously exploring a maze"><figcaption>Autonomous exploration</figcaption></figure>
-        <figure><img src="images/maze_fastrun.gif" alt="NeuroMouse26 accelerating during its optimized fast run"><figcaption>Optimized fast run</figcaption></figure>
+        <figure>
+          <video autoplay muted loop playsinline preload="metadata" poster="images/web/maze-explore-poster.webp" width="360" height="202" aria-label="The first attempt starting in the 16×16 contest maze">
+            <source src="images/web/maze-explore.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Start.</strong> The first attempt begins in a maze the mouse has never seen.</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline preload="metadata" poster="images/web/maze-goal-poster.webp" width="360" height="202" aria-label="NeuroMouse26 exploring unknown paths in the maze">
+            <source src="images/web/maze-goal.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Explore.</strong> Flood fill picks the next cell as walls appear.</figcaption>
+        </figure>
+        <figure>
+          <video autoplay muted loop playsinline preload="metadata" poster="images/web/maze-fastrun-poster.webp" width="360" height="202" aria-label="NeuroMouse26 reaching the centre of the maze on its first attempt">
+            <source src="images/web/maze-fastrun.mp4" type="video/mp4">
+          </video>
+          <figcaption><strong>Solved.</strong> The first attempt reached the centre in 180.5 s.</figcaption>
+        </figure>
+      </div>
+      <a class="video-card" href="https://www.youtube.com/watch?v=2M4ZANPrZ4s">
+        <img src="images/web/competition-video.webp" width="1200" height="675" loading="lazy" alt="Video thumbnail: 3rd place in UCLA IEEE AAMC 2026">
+        <span class="video-meta">
+          <span class="play" aria-hidden="true"></span>
+          <span><strong>Watch the full competition run</strong> Full size Micromouse, 3rd place, UCLA IEEE AAMC 2026 (YouTube)</span>
+        </span>
+      </a>
+    </section>
+
+    <section id="how-it-works" class="wrap section" aria-labelledby="how-title">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-title">A complete micromouse stack on one ESP32-S3</h2>
+      <div class="cards">
+        <article>
+          <span class="num">01</span>
+          <h3>Plan: flood fill</h3>
+          <p>A breadth-first flood fill gives every cell its distance to the four centre cells. The mouse steps to the lowest neighbour, prefers straight over turns, and avoids cells it has already visited.</p>
+        </article>
+        <article>
+          <span class="num">02</span>
+          <h3>Sense: infrared walls</h3>
+          <p>Four IR pairs (SFH4545 emitters, TEFT4300 receivers) look forward and sideways. Each read takes the emitter-off value away from the emitter-on value, so room light cancels out.</p>
+        </article>
+        <article>
+          <span class="num">03</span>
+          <h3>Control: PID and gyro</h3>
+          <p>Moves run as a short script of phases. Straights follow a trapezoidal speed profile with position PID, IR centering and gyro yaw hold. Turns close the loop on the MPU-6500 gyro.</p>
+        </article>
+        <article>
+          <span class="num">04</span>
+          <h3>Measure: hardware encoders</h3>
+          <p>The ESP32-S3's PCNT peripheral counts both magnetic quadrature encoders at 4× resolution with no CPU time spent in interrupts.</p>
+        </article>
+      </div>
+      <p class="more"><a href="esp32-micromouse/#motion">How the motion control and flood fill work, step by step →</a></p>
+    </section>
+
+    <section id="hardware" class="wrap section" aria-labelledby="hardware-title">
+      <p class="eyebrow">Hardware</p>
+      <h2 id="hardware-title">Two robots, one lesson: iterate fast</h2>
+      <div class="split">
+        <div>
+          <p>We built a clean custom PCB first (V1). Every wrong resistor or badly placed sensor meant another board spin, about a week each. So the robot that placed, V2.0, is hand-wired on protoboard: point-to-point solder, a blue keyswitch on the corner, and an OLED that shows the maze map, IR values, PID state and battery without a laptop. Moving a sensor and testing again took fifteen minutes.</p>
+          <p>Both are in the repository: the V1 board as KiCad 10 and EasyEDA projects with Gerbers, a JLCPCB-ready BOM and a STEP model, and the V2.0 parts list below.</p>
+          <table class="specs">
+            <caption>NeuroMouse26 V2.0 parts</caption>
+            <tbody>
+              <tr><th scope="row">Microcontroller</th><td>ESP32-S3-WROOM, Arduino 2.x on PlatformIO</td></tr>
+              <tr><th scope="row">Motors</th><td>2 × GA-N20, 1:30 gearbox, 500 RPM at 6 V</td></tr>
+              <tr><th scope="row">Encoders</th><td>Magnetic quadrature, 7 CPR, read by PCNT at 4×</td></tr>
+              <tr><th scope="row">Motor driver</th><td>DRV8833 dual H-bridge, 200 Hz PWM</td></tr>
+              <tr><th scope="row">Wall sensors</th><td>4 × SFH4545 IR emitter + TEFT4300 phototransistor</td></tr>
+              <tr><th scope="row">Gyro</th><td>MPU-6500 on I²C (0x68)</td></tr>
+              <tr><th scope="row">Display</th><td>0.96" SSD1306 OLED on I²C (0x3C)</td></tr>
+              <tr><th scope="row">Battery</th><td>300 mAh 2S LiPo (7.4 V)</td></tr>
+              <tr><th scope="row">Input / output</th><td>Linear switch, buzzer, WS2812 status LED</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="gallery">
+          <figure>
+            <img src="images/web/v2-top-down-640.webp" srcset="images/web/v2-top-down-640.webp 640w, images/web/v2-top-down-1200.webp 1200w" sizes="(max-width: 860px) 50vw, 280px" width="640" height="853" loading="lazy" alt="NeuroMouse26 V2.0 protoboard from above: ESP32-S3 board, 2S LiPo, MPU-6500 and OLED">
+            <figcaption>V2.0 protoboard: ESP32-S3, LiPo, gyro, OLED.</figcaption>
+          </figure>
+          <figure>
+            <img src="images/web/v2-oled-ir-test-640.webp" srcset="images/web/v2-oled-ir-test-640.webp 640w, images/web/v2-oled-ir-test-1200.webp 1200w" sizes="(max-width: 860px) 50vw, 280px" width="640" height="853" loading="lazy" alt="OLED IR test screen on the NeuroMouse26 micromouse showing four sensor readings and front distance">
+            <figcaption>The IR test screen: four sensors and front distance.</figcaption>
+          </figure>
+          <figure class="wide">
+            <img src="images/web/v1-pcb-render-1200.webp" srcset="images/web/v1-pcb-render-640.webp 640w, images/web/v1-pcb-render-1200.webp 1200w" sizes="(max-width: 860px) 100vw, 570px" width="1200" height="900" loading="lazy" alt="3D render of the NeuroMouse26 V1 custom PCB micromouse with N20 motors, wheels and battery">
+            <figcaption>V1 custom PCB, rendered from the KiCad and STEP files in the repo.</figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <section id="build" aria-labelledby="build-title" class="build">
+    <section id="build" class="wrap section build" aria-labelledby="build-title">
       <div>
-        <p class="eyebrow">Open source</p>
-        <h2 id="build-title">Build NeuroMouse26</h2>
-        <p>The firmware targets an ESP32-S3-WROOM using Arduino on PlatformIO. The reference chassis uses GA-N20 motors, a DRV8833 driver, magnetic encoders, four IR receivers, and an MPU-6500 IMU.</p>
-        <p><a href="https://github.com/enkhbold470/neuromouse26/blob/main/README.md#quickstart">Read the complete build and first-run instructions →</a></p>
+        <p class="eyebrow">Build your own</p>
+        <h2 id="build-title">From clone to first run in four commands</h2>
+        <p>The firmware is a single PlatformIO project for the ESP32-S3. Every pin lives in <code>PinConfig.h</code> and every tuning value in <code>Tuning.h</code>, so adapting it to your own chassis starts in two files. Eleven small test programs check the motors, encoders, gyro, IR sensors, battery and Bluetooth one at a time.</p>
+        <p><a class="button ghost" href="esp32-micromouse/">Read the ESP32 micromouse build guide</a></p>
       </div>
-      <pre aria-label="Build commands"><code>git clone https://github.com/enkhbold470/neuromouse26.git
+      <pre aria-label="Build commands"><code><span class="c"># get the code</span>
+git clone https://github.com/enkhbold470/neuromouse26.git
 cd neuromouse26
+<span class="c"># build, flash, watch</span>
 pio run -e main
 pio run -e main -t upload
 pio device monitor</code></pre>
     </section>
 
-    <section aria-labelledby="guides-title">
-      <p class="eyebrow">Engineering guides</p>
-      <h2 id="guides-title">Read the implementation</h2>
-      <div class="guide-grid">
-        <a href="https://github.com/enkhbold470/neuromouse26/blob/main/CLAUDE.md"><strong>ESP32-S3 Micromouse firmware architecture</strong><span>Understand the full hardware and software stack.</span></a>
-        <a href="https://github.com/enkhbold470/neuromouse26/blob/main/include/Planner.h"><strong>Micromouse flood-fill BFS implementation</strong><span>Follow sensing, maze updates, and motion-script planning.</span></a>
-        <a href="https://github.com/enkhbold470/neuromouse26/blob/main/docs/05_PID_LOOP.md"><strong>Micromouse position-PID tuning</strong><span>Read the control-loop experiments and tuning notes.</span></a>
-        <a href="https://github.com/enkhbold470/neuromouse26/blob/main/include/MicromouseEncoderPCNT.h"><strong>ESP32-S3 PCNT 4× quadrature decoding</strong><span>Inspect the hardware encoder implementation.</span></a>
+    <section id="faq" class="wrap section" aria-labelledby="faq-title">
+      <p class="eyebrow">FAQ</p>
+      <h2 id="faq-title">Micromouse questions, answered</h2>
+      <div class="faq">
+        <details open>
+          <summary>What is a micromouse?</summary>
+          <p>A micromouse is a small autonomous robot that explores an unknown maze, usually 16×16 cells of 18 cm, finds a route from its start corner to the centre goal, and then races that route as fast as it can. Contests such as the All America Micromouse Contest score the fastest run.</p>
+        </details>
+        <details>
+          <summary>Can you build a micromouse with an ESP32?</summary>
+          <p>Yes. NeuroMouse26 runs on an ESP32-S3: its PCNT peripheral decodes both wheel encoders in hardware, its LEDC peripheral drives the motors, and a 200 Hz position-PID loop runs in the main loop. Most open-source micromice use STM32 chips; NeuroMouse26 is an ESP32-S3 micromouse that placed 3rd overall at AAMC 2026.</p>
+        </details>
+        <details>
+          <summary>Which maze-solving algorithm does NeuroMouse26 use?</summary>
+          <p>Flood fill. A breadth-first search computes each cell's distance to the centre goal from the walls seen so far. The robot moves to the neighbour with the lowest distance, preferring straight, then left, then right, and adds a penalty for cells it has already visited. The wall map is saved to the ESP32's flash so a later fast run can skip sensing.</p>
+        </details>
+        <details>
+          <summary>What parts does an ESP32 micromouse need?</summary>
+          <p>NeuroMouse26 uses an ESP32-S3-WROOM, two GA-N20 1:30 gear motors with magnetic encoders, a DRV8833 motor driver, four SFH4545 infrared emitters with TEFT4300 phototransistors, an MPU-6500 gyro, a 0.96 inch SSD1306 OLED, a buzzer, a push button and a 300 mAh 2S LiPo battery. The <a href="esp32-micromouse/#parts">build guide</a> has the pin map.</p>
+        </details>
+        <details>
+          <summary>Is NeuroMouse26 open source?</summary>
+          <p>Yes, under the MIT License. The <a href="https://github.com/enkhbold470/neuromouse26">GitHub repository</a> has the firmware, test sketches, KiCad and EasyEDA hardware files, Gerbers, a BOM, a STEP model and the build documentation.</p>
+        </details>
       </div>
     </section>
 
-    <section aria-labelledby="team-title" class="team">
-      <p class="eyebrow">The team</p>
-      <h2 id="team-title">Built for the 2026 All America Micromouse Contest</h2>
-      <ul aria-label="NeuroMouse26 team members">
+    <section class="wrap star-band" aria-labelledby="star-title">
+      <div>
+        <h2 id="star-title">Building a micromouse?</h2>
+        <p>Star the repository to keep it handy and to help other builders find an ESP32 micromouse that has been tested at a contest. Questions and pull requests are welcome.</p>
+      </div>
+      <div class="actions">
+        <a class="button" href="https://github.com/enkhbold470/neuromouse26">
+          <svg aria-hidden="true" viewBox="0 0 16 16" width="18" height="18"><path fill="currentColor" d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>
+          Star on GitHub<span class="star-count" data-stars hidden></span>
+        </a>
+        <a class="button ghost" href="https://github.com/enkhbold470/neuromouse26/discussions">Ask a question</a>
+      </div>
+    </section>
+
+    <section class="wrap section team" aria-labelledby="team-title">
+      <p class="eyebrow">Team</p>
+      <h2 id="team-title">Built by a team of two for AAMC 2026</h2>
+      <ul class="people">
         <li>Enkhbold Ganbold</li>
         <li>Yu Hong (Elijah) Chen</li>
       </ul>
+      <p class="muted">Read the story: <a href="https://enkhy.medium.com/we-placed-3rd-at-the-all-america-micromouse-contest-heres-what-actually-mattered-a360fe9695d1">We placed 3rd at the All America Micromouse Contest (Medium)</a>. Thanks to the <a href="https://projects.ieeebruins.com/micromouse/aamc">IEEE Student Branch at UCLA</a> for running AAMC. NeuroMouse26 is an independent project, not affiliated with or endorsed by IEEE, UCLA or the AAMC organizers.</p>
     </section>
   </main>
 
-  <footer>
-    <a class="wordmark" href="#top">NeuroMouse26</a>
-    <p>Open-source ESP32-S3 Micromouse firmware under the MIT License.</p>
-    <p><a href="https://github.com/enkhbold470/neuromouse26">GitHub</a> · <a href="https://github.com/enkhbold470/neuromouse26/blob/main/docs/00_INDEX.md">Technical docs</a> · <a href="https://www.youtube.com/watch?v=2M4ZANPrZ4s">Video</a></p>
+  <footer class="wrap footer">
+    <a class="wordmark" href="./">NeuroMouse26</a>
+    <p>Open-source ESP32-S3 micromouse · MIT License</p>
+    <p><a href="https://github.com/enkhbold470/neuromouse26">GitHub</a> · <a href="esp32-micromouse/">Build guide</a> · <a href="https://www.youtube.com/watch?v=2M4ZANPrZ4s">Video</a></p>
   </footer>
+
+  <script src="stars.js" defer></script>
 </body>
 </html>

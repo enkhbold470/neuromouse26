@@ -1,9 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://enkhbold470.github.io/neuromouse26/</loc>
-    <lastmod>2026-08-24</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://enkhbold470.github.io/neuromouse26/images/web/v2-in-maze-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://enkhbold470.github.io/neuromouse26/images/web/v2-top-down-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://enkhbold470.github.io/neuromouse26/images/web/v1-pcb-render-1200.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://enkhbold470.github.io/neuromouse26/esp32-micromouse/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://enkhbold470.github.io/neuromouse26/images/web/v2-top-down-1200.webp</image:loc></image:image>
+    <image:image><image:loc>https://enkhbold470.github.io/neuromouse26/images/web/v2-oled-ir-test-1200.webp</image:loc></image:image>
   </url>
 </urlset>
