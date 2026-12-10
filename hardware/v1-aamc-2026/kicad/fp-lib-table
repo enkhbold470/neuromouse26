@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "neuromouse26")(type "KiCad")(uri "${KIPRJMOD}/neuromouse26.pretty")(options "")(descr "Footprints converted from the EasyEDA Pro project"))
+)
