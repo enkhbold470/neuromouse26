@@ -281,3 +281,5 @@ The large OSS pass (`fa3e307` lineage, subject renamed) added: CI matrix, issue 
 | `sim_gui_telemetry.png` | Full telemetry dashboard |
 
 All tracked in git; embed in README with relative paths `docs/images/...`.
+
+The phone photos are stored sideways (the OLED text runs vertically). The website and README use the upright, resized copies in `docs/images/web/` (e.g. `v2-in-maze-640.webp`), plus MP4 clips instead of the GIFs. Rebuild them with `python3 tools/site/make_web_assets.py` after changing an original. The GIF names don't match their content: `maze_fastrun.gif` is the first attempt reaching the centre in 180.5 s and `maze_goal.gif` is exploration.

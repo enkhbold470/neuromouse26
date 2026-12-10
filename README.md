@@ -11,15 +11,17 @@ NeuroMouse26 is an award-winning open-source Micromouse robotics project built o
 
 [![Watch Full Competition Run on YouTube](https://img.shields.io/badge/YouTube-Watch%20the%20AAMC%20run-red?style=for-the-badge&logo=youtube)](https://www.youtube.com/watch?v=2M4ZANPrZ4s)
 
-[Project website](https://enkhbold470.github.io/neuromouse26/) · [Competition video](https://www.youtube.com/watch?v=2M4ZANPrZ4s) · [Technical documentation](docs/00_INDEX.md)
+[Project website](https://enkhbold470.github.io/neuromouse26/) · [ESP32 micromouse build guide](https://enkhbold470.github.io/neuromouse26/esp32-micromouse/) · [Competition video](https://www.youtube.com/watch?v=2M4ZANPrZ4s) · [Technical documentation](docs/00_INDEX.md)
+
+> ⭐ **Building a micromouse?** Star this repo to keep it handy. Stars help other builders find an ESP32 micromouse that has been tested at a contest.
 
 ---
 
 ## Competition runs
 
-| Explore (flood-fill BFS) | Fast run (straight-chain accel) | Goal + celebration spin |
+| Start of the first attempt | Exploring unknown paths (flood fill) | Solved: centre reached in 180.5 s |
 |---|---|---|
-| ![Maze explore](docs/images/maze_explore.gif) | ![Fast run](docs/images/maze_fastrun.gif) | ![Goal reached](docs/images/maze_goal.gif) |
+| ![First attempt starting](docs/images/maze_explore.gif) | ![Exploring the maze](docs/images/maze_goal.gif) | ![Maze solved in 180.5 s](docs/images/maze_fastrun.gif) |
 
 ---
 
@@ -27,11 +29,11 @@ NeuroMouse26 is an award-winning open-source Micromouse robotics project built o
 
 | In the maze | Internals + OLED IR test | Blue switch + 2S LiPo |
 |---|---|---|
-| ![V2.0 on maze wall](docs/images/20260523_204208.jpg) | ![OLED IR diagnostics](docs/images/20260523_204539.jpg) | ![Top-down chassis](docs/images/20260523_204623.jpg) |
+| ![NeuroMouse26 V2.0 in a maze cell](docs/images/web/v2-in-maze-640.webp) | ![OLED IR diagnostics](docs/images/web/v2-oled-ir-test-640.webp) | ![Top-down chassis](docs/images/web/v2-top-down-640.webp) |
 
 | ESP32-S3 + MPU-6500 + OLED | Late-night debug loop |
 |---|---|
-| ![Internals close-up](docs/images/20260523_204636.jpg) | ![Flood-fill map + robot live](docs/images/20260523_232430.jpg) |
+| ![Internals close-up](docs/images/web/v2-close-up-640.webp) | ![Flood-fill map + robot live](docs/images/web/v2-debug-loop-640.webp) |
 
 ---
 
@@ -86,7 +88,7 @@ Low budget, off-the-shelf parts. AliExpress for the base hardware. Amazon overni
 | **Battery** | 300 mAh 2S LiPo |
 | **Button** | Linear tactile blue switch |
 
-Chassis-specific constants (re-measure if wheels or tires change): `CELL_TICKS = 1400` per 180 mm cell · `RIGHT_ENC_SCALE = 1.0135f` · `MOTOR_PWM_FREQ_HZ = 200`.
+Chassis-specific constants (re-measure if wheels or tires change): `CELL_TICKS = 1373` per 180 mm cell · `RIGHT_ENC_SCALE = 1.0028f` · `MOTOR_PWM_FREQ_HZ = 200`.
 
 ---
 
@@ -140,12 +142,12 @@ Power on → OLED menu. Blue switch selects mode. Encoder knob sets Fast Run cru
 
 | Env | What it tests |
 |---|---|
-| `pio run -e ir-test -t upload` | 4-channel IR + front-distance LUT |
+| `pio run -e sensor-cal -t upload` | IR sensor calibration |
 | `pio run -e encoder-test -t upload` | PCNT ticks + RPM |
-| `pio run -e mpu6500 -t upload` | gyro bias + yaw stream |
+| `pio run -e imu-turn -t upload` | gyro bias + yaw stream |
 | `pio run -e ws2812b -t upload` | status LED |
 
-Set `TELEMETRY = false` in `include/Tuning.h` before a competition run. Serial prints will stall the ~199 Hz PID loop.
+Set `TELEMETRY = false` in `include/Tuning.h` before a competition run. Serial prints will stall the 200 Hz PID loop.
 
 ---
 
@@ -156,6 +158,10 @@ Set `TELEMETRY = false` in `include/Tuning.h` before a competition run. Serial p
 Huge thanks to Elijah for the grind, to [IEEE Student Branch at UCLA](https://projects.ieeebruins.com/micromouse/aamc) for putting on AAMC, and to Green Ye ([greenye.net](https://greenye.net), [MicromouseUSA.com](https://micromouseusa.com)) for keeping the knowledge base alive.
 
 [Original AAMC write-up (LinkedIn)](https://www.linkedin.com/posts/enkhbold470_micromouse-robotics-computerscience-activity-7465158914070974464-ApCQ) · [Longer story (Medium)](https://enkhy.medium.com/we-placed-3rd-at-the-all-america-micromouse-contest-heres-what-actually-mattered-a360fe9695d1) · [Competition run (YouTube)](https://www.youtube.com/watch?v=2M4ZANPrZ4s)
+
+## Support the project
+
+If NeuroMouse26 helped you build or debug your own mouse, [give it a star](https://github.com/enkhbold470/neuromouse26) and share what you built in [Discussions](https://github.com/enkhbold470/neuromouse26/discussions). Issues and pull requests are welcome.
 
 ## License
 
