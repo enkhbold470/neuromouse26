@@ -1,0 +1,204 @@
+(footprint "library_QS-1205CME-3A_MINIDC-DC_12-24Vto5V3A_1.8V_2.5V_3.3V_5V_9V_12V"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "e9794fb2-8598-4550-8284-d36f8e38f86a")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "library_QS-1205CME-3A_MINIDC-DC_12-24Vto5V3A_1.8V_2.5V_3.3V_5V_9V_12V"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "82905832-98ae-44b0-9d55-d26071d9f41d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3cd00687-bbe6-4fd7-94ac-238ab3ba5cd6")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "ba9806d3-8a2f-4a0d-97ee-eb20333348b2")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -10.16 -5.08)
+		(end -10.16 5.08)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f515b35a-0fb3-42eb-95b0-6e5c9ddc2718")
+	)
+	(fp_line
+		(start -10.16 5.08)
+		(end 10.16 5.08)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "ef8a767e-5359-425e-8f40-b304cd334cfa")
+	)
+	(fp_line
+		(start -1.905 -1.905)
+		(end 4.444999 -1.905)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "e044c7fa-f76c-4ef0-91f4-518bfdfa9d54")
+	)
+	(fp_line
+		(start -1.905 4.444999)
+		(end -1.905 -1.905)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "03171c74-8862-4cb3-9353-d747cde635e2")
+	)
+	(fp_line
+		(start 4.444999 -1.905)
+		(end 4.444999 4.444999)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "c4fc564e-061e-4d1d-ad47-c339380589c4")
+	)
+	(fp_line
+		(start 4.444999 4.444999)
+		(end -1.905 4.444999)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "e6cac901-0b27-443d-8d6e-6e22a8e7624e")
+	)
+	(fp_line
+		(start 10.16 -5.08)
+		(end -10.16 -5.08)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "2782325f-369c-4614-920d-f11d26363b64")
+	)
+	(fp_line
+		(start 10.16 5.08)
+		(end 10.16 -5.08)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "8f54df33-b53e-435b-9438-980a855cb807")
+	)
+	(fp_circle
+		(center -8.254999 -3.175)
+		(end -6.835096 -3.175)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "64257e5b-08c1-4e58-b800-60cd4fc3f88b")
+	)
+	(fp_circle
+		(center 1.27 1.27)
+		(end 4.109806 1.27)
+		(stroke
+			(width 0.119999)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "3ba5aa77-47f8-49a5-be2a-2491159f3ca0")
+	)
+	(pad "1" thru_hole oval
+		(at 8.889999 -3.81)
+		(size 2.54 1.524)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0)
+		(thermal_bridge_angle 45)
+		(uuid "261bac42-d089-49ae-b800-b5e4f0a29b94")
+	)
+	(pad "2" thru_hole oval
+		(at 8.889999 -1.27)
+		(size 2.54 1.524)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0)
+		(thermal_bridge_angle 45)
+		(uuid "873ee38a-a96a-4cc2-8f18-1623f982793c")
+	)
+	(pad "3" thru_hole oval
+		(at 8.889999 1.27)
+		(size 2.54 1.524)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0)
+		(thermal_bridge_angle 45)
+		(uuid "ea26efa0-4ee8-4a89-b34a-64925824798b")
+	)
+	(pad "4" thru_hole oval
+		(at 8.889999 3.81)
+		(size 2.54 1.524)
+		(drill 0.9)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(solder_mask_margin 0)
+		(thermal_bridge_angle 45)
+		(uuid "3ab384c8-fb57-48d1-a48d-f089b5834e5c")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/QS-1205CME-3A.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

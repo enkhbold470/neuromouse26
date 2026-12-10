@@ -90,6 +90,16 @@ Chassis-specific constants (re-measure if wheels or tires change): `CELL_TICKS =
 
 ---
 
+## Hardware files
+
+The PCBs are in [`hardware/`](hardware/README.md): the EasyEDA Pro project, KiCad 10 projects converted from it (schematic, PCB, libraries), Gerbers, a JLCPCB-ready BOM and pick-and-place file, and a STEP model of the V1 PCB robot with motors and wheels.
+
+![V1 PCB render](hardware/v1-aamc-2026/renders/neuromouse26-v1_hero.jpg)
+
+The V1 PCB is the custom board from the 2026 season; the V2.0 protoboard above is the robot that placed. `hardware/v2-apec-wip/` is the next board, an STM32F405 design in progress.
+
+---
+
 ## Firmware (short)
 
 Single translation unit: `src/main.cpp` text-includes every header. No link-time surprises. The RUN loop is paced with `micros()` — no `delay()` in the control path.

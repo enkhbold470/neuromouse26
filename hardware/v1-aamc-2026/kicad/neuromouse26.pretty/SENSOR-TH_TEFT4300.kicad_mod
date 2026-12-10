@@ -1,0 +1,247 @@
+(footprint "SENSOR-TH_TEFT4300"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(uuid "78fa8bdd-0261-45a0-96c0-c053b0a2a387")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" "SENSOR-TH_TEFT4300"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "f78aa7f3-9708-41ce-8697-42e69239ff20")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "aa663be5-dcbd-4abc-bf74-18b65ca1cb10")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "6de59d05-2f2d-4e04-97e6-9882e22c834d")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -4.108 0.432)
+		(end -3.473 -0.583999)
+		(stroke
+			(width 0.152399)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "60871df2-688f-4606-917f-eb6bd4471ef9")
+	)
+	(fp_line
+		(start -4.108 0.432)
+		(end -2.838 0.432)
+		(stroke
+			(width 0.152399)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "fddca8b3-c8e2-43e1-8d44-103c9d5aeebe")
+	)
+	(fp_line
+		(start -3.854 -0.583999)
+		(end -3.00597 -0.583999)
+		(stroke
+			(width 0.152399)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "33df1275-17d8-4908-bfbb-d3efc4fec0b4")
+	)
+	(fp_line
+		(start -3.473 -1.340802)
+		(end -3.473 -0.578802)
+		(stroke
+			(width 0.152399)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "521cd30a-5b2b-4ce6-911b-60d3c8746582")
+	)
+	(fp_line
+		(start -3.473 -0.583999)
+		(end -2.838 0.432)
+		(stroke
+			(width 0.152399)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a30126cc-a29f-4f11-b27c-4e94c4220a34")
+	)
+	(fp_line
+		(start -3.473 0.432)
+		(end -3.473 1.194)
+		(stroke
+			(width 0.152399)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "82237332-cee2-4edb-9f8c-783f3250285c")
+	)
+	(fp_line
+		(start -1.6256 -1.6242)
+		(end -1.6256 1.627979)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "fb7b0e7e-4798-487f-add6-2f9397a384f0")
+	)
+	(fp_line
+		(start -1.6256 -1.515658)
+		(end -3.9116 -1.515658)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6980af99-3632-4c9a-9034-22a15aaeb74e")
+	)
+	(fp_line
+		(start -1.6256 1.483547)
+		(end -3.9116 1.483547)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "b77ca533-4825-4b20-94c4-8c8f96d0aeed")
+	)
+	(fp_line
+		(start -1.6256 1.627979)
+		(end -1.0668 1.627979)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "6c351441-8dd3-460c-a012-d9d0149d2d2f")
+	)
+	(fp_line
+		(start -1.0668 -1.6242)
+		(end -1.6256 -1.6242)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a5d17422-f763-4d76-b9a2-e386bfc9ff90")
+	)
+	(fp_line
+		(start -1.0668 1.627979)
+		(end -1.0668 -1.6242)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "a2c5d489-09e2-4cc5-aedb-bfacab1becbd")
+	)
+	(fp_arc
+		(start -3.9116 1.483547)
+		(mid -5.151083 -0.016055)
+		(end -3.9116 -1.515658)
+		(stroke
+			(width 0.254)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "c09a08e7-95a6-454e-98db-d2d07b196cc8")
+	)
+	(fp_poly
+		(pts
+			(xy -0.675005 0.599998) (xy 0.675005 0.599998) (xy 0.024993 -0.599998)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "Dwgs.User")
+		(uuid "9bcca0b3-c5b2-4f77-bea9-e70f4f309b89")
+	)
+	(fp_text user "C"
+		(at -2.345999 -0.764999 90)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "82873d04-4dc9-4c43-b6b0-162d2326fcca")
+		(effects
+			(font
+				(size 0.54864 0.50292)
+				(thickness 0.152399)
+			)
+			(justify left)
+		)
+	)
+	(fp_text user "E"
+		(at -2.345999 1.172999 90)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "8cf8459f-4f5d-49ff-846b-5d392d8433ca")
+		(effects
+			(font
+				(size 0.54864 0.50292)
+				(thickness 0.152399)
+			)
+			(justify left)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at 0 -1.27 90)
+		(size 1.651 1.651)
+		(drill 0.9652)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "f0b26fe9-c62e-44ac-bada-af8594d3fddb")
+	)
+	(pad "2" thru_hole circle
+		(at 0 1.27 90)
+		(size 1.651 1.651)
+		(drill 0.9652)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "42086eb6-3a29-462b-8683-8813ed39a805")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/3dmodels/TEFT4300.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

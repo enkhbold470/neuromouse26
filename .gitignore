@@ -32,6 +32,15 @@ dist/
 # Binary / archive downloads
 *.zip
 *.tar.gz
+# ... except the EasyEDA Gerber exports kept with the hardware
+!hardware/**/*.zip
+
+# KiCad per-user and backup files
+*.kicad_prl
+*-backups/
+fp-info-cache
+_autosave-*
+~*.lck
 
 # Editor swap / backup files
 *.swp
