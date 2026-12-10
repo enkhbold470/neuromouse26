@@ -81,7 +81,9 @@ class ToMarkdown(HTMLParser):
             self.blocks.append(f"![{a['alt']}]({urljoin(self.base, a.get('src', ''))})")
 
     def handle_endtag(self, tag):
-        if not self.depth:
+        # A self-closing void tag (<img ... />) also arrives here; its start
+        # never raised the depth, so it must not lower it either.
+        if not self.depth or tag in VOID:
             return
         if self.skip_at is not None:
             if self.depth == self.skip_at:
