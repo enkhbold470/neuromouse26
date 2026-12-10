@@ -49,9 +49,10 @@ figcaption { margin-top: 10px; color: var(--muted); font-size: .88rem; line-heig
 .actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* Hero */
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 64px; align-items: center; padding: 72px 0 64px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) min(440px, 40%); gap: 64px; align-items: center; padding: 72px 0 64px; }
+.hero-copy { container-type: inline-size; }
 .eyebrow { margin-bottom: 14px; color: var(--warm); font-size: .76rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-h1 { margin-bottom: 24px; font-size: clamp(2.5rem, 11vw, 6.4rem); line-height: .92; letter-spacing: -.055em; font-weight: 850; }
+h1 { margin-bottom: 24px; font-size: clamp(2.5rem, 7vw, 5.6rem); font-size: clamp(2.5rem, 14.5cqi, 6.4rem); line-height: .92; letter-spacing: -.055em; font-weight: 850; }
 h1 span { display: block; margin-top: 14px; color: var(--accent); font-size: clamp(1.5rem, 3vw, 2.35rem); line-height: 1.15; letter-spacing: -.025em; font-weight: 750; }
 .lede { max-width: 640px; margin-bottom: 32px; color: #d3dfde; font-size: 1.15rem; }
 .hero-photo img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 30px 80px -30px rgba(82, 229, 196, .25), 0 20px 50px -20px rgba(0, 0, 0, .8); }
