@@ -5,7 +5,7 @@ Optional Web Bluetooth remote for the Micromouse26 OLED **BLE Car** menu mode
 
 ## Requirements
 
-- Node.js ≥ 18.13
+- Node.js 20.19+, 22.12+ or 24+ (what Vite 8 needs)
 - Chrome / Edge (Web Bluetooth). Safari is not supported.
 - Secure context: `https://` or `http://localhost`
 
