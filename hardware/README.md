@@ -24,7 +24,7 @@ hardware/
 │   │   └── cpl.csv                   pick-and-place (JLCPCB CPL format)
 │   ├── kicad/                        KiCad 10 project: schematic, PCB, symbol + footprint libs, 3D models
 │   ├── 3d/
-│   │   ├── neuromouse26-v1.step      the robot: board, parts, motors, mount, battery, wiring (11 MB)
+│   │   ├── neuromouse26-v1.step      the robot: board, parts, motors, mount, battery, wiring (12 MB)
 │   │   ├── make_models.py            CadQuery: every part model, and the robot parts off the board
 │   │   └── assemble.py               joins the KiCad board STEP and those parts
 │   └── renders/                      Blender renders, KiCad render, before/after
@@ -55,6 +55,9 @@ was exported:
   connectors H6/H7.
 - Many parts have no LCSC number (S8050s, resistors, the modules); JLCPCB will
   ask you to match them.
+- **USB1**, the USB-C socket, is in `bom.csv` and `cpl.csv` because it is in
+  the design, but the robot was built without it. To order the board as
+  built, delete the USB1 line from both files; keep it for the full design.
 
 ## KiCad projects
 
@@ -87,11 +90,13 @@ amount of ink (within about 1 %) in the same places; the stroke font differs.
 ## 3D model and renders
 
 The model is the V1 robot as it was built, matched to a photo of it: green
-board, every IR emitter and detector in black heat-shrink, matte black over
-the two front arcs where the sensors lie, the N20 motors on top of the stem in
-a green 3D-printed mount, black tyres on white hubs, the taped 2S LiPo on its
-leads to H6/H7, and the encoder wires crossing to H8/H12. USB1 is left out
-because it was never fitted.
+board, every IR emitter and detector in black heat-shrink, set in a glossy
+black coat over the two front arcs, the N20 motors on top of the stem in a
+green 3D-printed mount, black tyres on white hubs, and the taped 2S LiPo on
+its leads to H6/H7. The encoder leads come out of their sockets sideways,
+fold back under themselves on top of the mount, drop off its back edge and
+cross over to the far header (left encoder to H12, right to H8). USB1 is
+left out because it was never fitted.
 
 The EasyEDA STEP export showed the parts as rough placeholders: the DRV8833
 breakout as a white block, the emitters as black bullets, and no motors or
@@ -109,9 +114,16 @@ for this repository and are MIT licensed like the rest of it.
 
 The parts off the board come from the photo, not from a drawing: the
 EasyEDA project does not hold them. Positions are measured at about 10 px per
-mm and are good to a millimetre or two. The wheels are 33.4 mm
-(`WHEEL_DIAMETER` in `include/PinConfig.h`). The mount's shape below the
-battery, the skid under the nose, and the wire runs are inferred.
+mm and are good to a millimetre or two. Both tyres measure 38–40 mm across
+in the photo, so the wheels are drawn at 38 mm; `WHEEL_DIAMETER` (33.4 mm)
+in `include/PinConfig.h` is the V2 robot's. Inferred, because the photo
+does not show them: the mount's underside (hollow over C10, C11, C16 and
+U20, and clear of the DRV8833 board), its shape under the battery, the skid
+under the nose, and where the wires run out of sight. No two wires and no
+wire and part overlap in the model.
+
+The top render is taken as the photo was, straight down from a phone about
+28 cm above the robot, so the tall parts look as large as they do in it.
 
 ## Regenerating
 

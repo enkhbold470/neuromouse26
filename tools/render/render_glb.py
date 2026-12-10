@@ -27,7 +27,7 @@ SAMPLES = int(argv[3]) if len(argv) > 3 else 128
 RX, RY = map(int, (argv[4] if len(argv) > 4 else "1600x1200").split("x"))
 SCENE = argv[5] if len(argv) > 5 else "maze"
 # linear RGB for the soldermask, picked by the colour kicad-cli wrote
-MASK_RGB = {"green": (0.004, 0.085, 0.030), "blue": (0.010, 0.060, 0.330),
+MASK_RGB = {"green": (0.0035, 0.120, 0.045), "blue": (0.010, 0.060, 0.330),
             "black": (0.008, 0.008, 0.009), "red": (0.30, 0.012, 0.010)}
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -73,15 +73,17 @@ MATS = {
     "rubber":     principled("rubber", (0.022, 0.022, 0.022), 0.85),
     # the robot as built: sleeves, printed mount, battery, wiring
     "heatshrink": principled("heatshrink", (0.014, 0.014, 0.014), 0.5),
-    "paint_black": principled("black_paint", (0.008, 0.008, 0.008), 0.9),
-    "pla_green":  principled("pla_green", (0.030, 0.330, 0.045), 0.45),
-    "lipo":       principled("lipo_foil", (0.62, 0.63, 0.65), 0.22, 1.0, **{"Coat Weight": 0.8}),
+    "paint_black": principled("black_coat", (0.010, 0.009, 0.008), 0.3, **{"Coat Weight": 0.6}),
+    "pla_green":  principled("pla_green", (0.012, 0.165, 0.027), 0.45),
+    "lipo":       principled("lipo_foil", (0.78, 0.79, 0.81), 0.32, 1.0, **{"Coat Weight": 0.8}),
     "wire_red":   principled("wire_red", (0.55, 0.015, 0.010), 0.35),
     "wire_black": principled("wire_black", (0.010, 0.010, 0.010), 0.35),
     "wire_white": principled("wire_white", (0.75, 0.75, 0.74), 0.35),
     "wire_blue":  principled("wire_blue", (0.010, 0.040, 0.50), 0.35),
     "wire_green": principled("wire_green", (0.008, 0.22, 0.07), 0.35),
     "wire_yellow": principled("wire_yellow", (0.75, 0.42, 0.015), 0.35),
+    "led_red":    principled("led_red", (0.80, 0.02, 0.02), 0.3,
+                             **{"Emission Color": (1.0, 0.05, 0.02, 1.0), "Emission Strength": 4.0}),
     # KiCad board layers
     "k_copper":   principled("copper_under_mask", (0.95, 0.62, 0.40), 0.35, 1.0),
     "k_pads":     principled("hasl", (0.82, 0.82, 0.84), 0.22, 1.0),
@@ -267,13 +269,21 @@ VIEW_DIRS = {
 board_h = mx.y - mn.y
 for v in VIEWS:
     d = mathutils.Vector(VIEW_DIRS[v]).normalized()
+    cam_data.lens, cam_data.shift_y = 85, 0.0
     vfov = 2 * math.atan(18.0 * RY / RX / cam_data.lens)   # 36 mm sensor, width-fitted
+    target = ctr.copy()
     if v == "top":
-        dist = (board_h * 0.62) / math.tan(vfov / 2) + (mx.z - ctr.z)
+        # as a phone held over the robot: straight down from about 28 cm,
+        # a little ahead of the middle, so the tall parts look as big as in
+        # a photo and the wheels show their inner faces; the lens frames it
+        ahead = 0.2 * board_h
+        height = mx.z - ctr.z + 2.6 * board_h
+        cam_data.lens = 18.0 * RY / RX * height / (board_h * 0.62)
+        cam_data.shift_y = -cam_data.lens * ahead / height / 36.0
+        cam.location = target + mathutils.Vector((0.0, ahead, height))
     else:
         dist = (s * 0.5) / math.tan(vfov / 2) * 0.95
-    target = ctr.copy()
-    cam.location = target + d * dist
+        cam.location = target + d * dist
     # a camera straight above would see the top light mirrored in every
     # glossy face (soldermask, foil): leave it out of that view
     top_light.hide_render = (v == "top")
@@ -281,6 +291,7 @@ for v in VIEWS:
         cam.rotation_euler = (0, 0, 0)
     else:
         cam.rotation_euler = (target - cam.location).to_track_quat("-Z", "Y").to_euler()
+    cam_data.dof.use_dof = v != "top"          # a phone's small sensor keeps it all sharp
     cam_data.dof.focus_distance = (target - cam.location).length
     sc.render.filepath = "%s_%s.jpg" % (OUT, v)
     bpy.ops.render.render(write_still=True)
