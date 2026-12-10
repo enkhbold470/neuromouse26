@@ -95,10 +95,14 @@ fitted_refs() {
   sed -n 's/.*(property "Reference" "\([^"]*\)".*/\1/p' "$V1/kicad/neuromouse26-v1.kicad_pcb" |
     grep -vxF -e "$NOT_FITTED" | sort -u | paste -sd, -
 }
+FITTED_REFS="$(fitted_refs)"
+case ",$FITTED_REFS," in
+  ,,|*",$NOT_FITTED,"*) echo "cannot list the fitted parts of the V1 board" >&2; exit 1 ;;
+esac
 step_board() {   # out.step [extra kicad-cli options]
   local out="$1"; shift
   "$KICAD_CLI" pcb export step --force --subst-models --no-unspecified --drill-origin \
-    --component-filter "$(fitted_refs)" "$@" -o "$out" "$V1/kicad/neuromouse26-v1.kicad_pcb" >/dev/null
+    --component-filter "$FITTED_REFS" "$@" -o "$out" "$V1/kicad/neuromouse26-v1.kicad_pcb" >/dev/null
 }
 echo "== V1 STEP assembly"
 step_board "$TMP/board.step"
@@ -115,7 +119,13 @@ if [ "${1:-}" = "--renders" ]; then
   step_board "$TMP/board-full.step" --include-pads --include-tracks --include-zones --include-silkscreen --include-soldermask
   "$CQ_PYTHON" "$V1/3d/assemble.py" "$TMP/board-full.step" "$TMP/robot-parts.step" "$TMP/full.step" >/dev/null
   "$CQ_PYTHON" "$ROOT/tools/render/step2glb.py" "$TMP/full.step" "$TMP/full.glb"
-  "$BLENDER" -b -P "$ROOT/tools/render/render_glb.py" -- "$TMP/full.glb" "$V1/renders/neuromouse26-v1" \
+  # render into $TMP and replace the set only when every view came out
+  mkdir -p "$TMP/renders"
+  "$BLENDER" -b -P "$ROOT/tools/render/render_glb.py" -- "$TMP/full.glb" "$TMP/renders/neuromouse26-v1" \
     hero,top,side,low "${SAMPLES:-256}" 1600x1200 maze
+  for v in hero top side low; do
+    [ -s "$TMP/renders/neuromouse26-v1_$v.jpg" ] || { echo "Blender did not write the $v view" >&2; exit 1; }
+  done
+  mv -f "$TMP"/renders/neuromouse26-v1_*.jpg "$V1/renders/"
 fi
 echo "done"

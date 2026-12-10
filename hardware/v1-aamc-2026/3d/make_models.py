@@ -34,19 +34,20 @@ COL = {
     "ceramic":    (0.62, 0.48, 0.30, 1.0),   # MLCC body
     "white":      (0.93, 0.93, 0.91, 1.0),   # WS2812 body
     "nylon":      (0.92, 0.89, 0.80, 1.0),   # JST PH housing
-    "pcb_blue":   (0.05, 0.22, 0.62, 1.0),   # GY-6500, DRV8833 module
+    "pcb_blue":   (0.05, 0.22, 0.62, 1.0),   # GY-6500 module
     "pcb_dark":   (0.07, 0.08, 0.08, 1.0),   # ESP32-S3-WROOM-1 board
-    "pcb_green":  (0.05, 0.36, 0.17, 1.0),   # buck module
+    "pcb_green":  (0.05, 0.36, 0.17, 1.0),   # DRV8833 and buck modules
     "copper":     (0.80, 0.50, 0.25, 1.0),   # antenna trace, gears
     "clear":      (0.86, 0.92, 0.96, 0.35),  # water-clear SFH 4545 epoxy
     "ir_filter":  (0.10, 0.06, 0.14, 1.0),   # TEFT4300 daylight filter
     "led_window": (0.98, 0.95, 0.80, 1.0),   # WS2812 diffuser
+    "led_red":    (0.90, 0.06, 0.04, 1.0),   # power LED, lit
     "rubber":     (0.05, 0.05, 0.05, 1.0),   # wheel tyre (black rubber, as on the robot)
     "motor_can":  (0.75, 0.76, 0.78, 1.0),
     "brass":      (0.78, 0.62, 0.32, 1.0),
     # on the robot as built (hardware/v1-aamc-2026/renders, the user's photo)
     "heatshrink": (0.03, 0.03, 0.03, 1.0),   # black sleeve over every IR emitter and detector
-    "paint_black": (0.02, 0.02, 0.02, 1.0),  # matte black over the front arcs, under the sensors
+    "paint_black": (0.02, 0.02, 0.02, 1.0),  # glossy black over the front arcs, under the sensors
     "pla_green":  (0.15, 0.70, 0.25, 1.0),   # 3D-printed motor mount
     "lipo":       (0.78, 0.79, 0.80, 1.0),   # foil pouch cells under clear tape
     "wire_red":   (0.80, 0.08, 0.06, 1.0),
@@ -389,7 +390,7 @@ def drv8833_module():
     pcb = box(cx - 9.1, cx + 9.1, cy - 8.0, cy + 8.0, z0, z1)
     for (x, y) in pins:
         pcb = pcb.cut(cyl_z(x, y, 0.5, z0 - 0.1, z1 + 0.1))
-    m.add("pcb_blue", pcb)
+    m.add("pcb_green", pcb)            # green, with a red power LED, on the robot
     for (x, y) in pins:
         m.add("gold", cyl_z(x, y, 0.85, z1, z1 + 0.03).cut(cyl_z(x, y, 0.5, z1 - 0.1, z1 + 0.1)))
     # DRV8833PWP (HTSSOP-16) and its passives
@@ -401,7 +402,7 @@ def drv8833_module():
                              z1, z1 + 0.15))
     for (x, y, rot, col) in ((cx - 5.2, cy + 4.5, 0, "ceramic"), (cx + 5.2, cy + 4.5, 0, "ceramic"),
                              (cx - 5.2, cy - 4.5, 0, "black"), (cx + 5.2, cy - 4.5, 0, "ceramic"),
-                             (cx, cy + 5.6, 1, "ceramic"), (cx, cy - 5.6, 1, "black")):
+                             (cx, cy + 5.6, 1, "led_red"), (cx, cy - 5.6, 1, "black")):
         L, W = (2.0, 1.25) if not rot else (1.25, 2.0)
         m.add(col, box(x - L / 2, x + L / 2, y - W / 2, y + W / 2, z1, z1 + 0.6))
     return m
@@ -480,7 +481,7 @@ def n20_motor(face_x, axis_y, axis_z, outward):
     for (t0, t1, rad, dy, dz) in ((0.8, 2.0, 4.6, 0.0, 0.0), (2.0, 3.0, 3.2, 1.8, 1.2), (2.0, 3.0, 2.0, -2.6, -1.0),
                                   (4.9, 6.2, 4.4, -0.6, 0.4), (6.2, 7.6, 2.8, 2.0, -1.3), (6.2, 8.2, 1.4, -2.4, 1.6)):
         a0, a1 = gb0 + s * t0, gb0 + s * t1
-        m.add("steel", cq.Workplane("YZ").circle(rad).extrude(abs(a1 - a0)).translate(
+        m.add("brass", cq.Workplane("YZ").circle(rad).extrude(abs(a1 - a0)).translate(
             (min(a0, a1), axis_y + dy, axis_z + dz)))
     for dy in (-4.3, 4.3):
         m.add("steel", cq.Workplane("YZ").circle(0.5).extrude(9.0).translate(
@@ -497,18 +498,18 @@ def n20_motor(face_x, axis_y, axis_z, outward):
     return m
 
 
-WHEEL_D = 33.4   # include/PinConfig.h WHEEL_DIAMETER
+WHEEL_D = 38.0   # both tyres measure 38-40 mm in the photo (include/PinConfig.h's 33.4 mm is V2's)
 
 
 def wheel(cx, cy, cz, d=WHEEL_D, width=8.0, hub_side=1):
     """N20 wheel on the X axis: black treaded rubber tyre on a white hub."""
     m = Model("wheel")
     r = d / 2.0
-    rim_r = r - 4.2
+    rim_r = r - 3.6
     x0 = cx - width / 2
     tyre = cq.Workplane("YZ").circle(r).circle(rim_r).extrude(width).translate((x0, cy, cz))
-    for i in range(48):
-        a = 360.0 / 48 * i
+    for i in range(72):
+        a = 360.0 / 72 * i
         g = box(x0 - 0.1, x0 + width + 0.1, cy - 0.3, cy + 0.3, cz + r - 0.5, cz + r + 0.2).rotate(
             (cx, cy, cz), (cx + 1, cy, cz), a)
         tyre = tyre.cut(g)
@@ -574,33 +575,82 @@ def mirror_x(x):
     return 2 * CX - x
 
 
-def wire(points, r=0.75, segments=9):
-    """A round wire following a spline through `points`.  The path is the
-    spline cut into straight runs with rounded corners: cylinders and tori
-    keep the STEP small, a swept spline costs ten times as much."""
+WIRE_R = 0.85                    # 24 AWG hook-up wire, 1.7 mm over the insulation
+
+
+def wire(points, r=WIRE_R):
+    """A round wire through `points`: a cylinder for each straight run and a
+    ball at each corner, so pass enough points to follow a bend (see arc()).
+    Plain cylinders and spheres keep the STEP small; a swept wire costs
+    ten times as much."""
+    pts = [cq.Vector(*p) for p in points]
+    pts = [p for i, p in enumerate(pts) if i == 0 or (p - pts[i - 1]).Length > 1e-6]
+    solids = []
+    for a, b in zip(pts, pts[1:]):
+        d = b - a
+        solids.append(cq.Solid.makeCylinder(r, d.Length, a, d.normalized()))
+    for p in pts[1:-1]:
+        solids.append(cq.Solid.makeSphere(r, p, angleDegrees1=-90, angleDegrees2=90))
+    return cq.Compound.makeCompound(solids)
+
+
+def smooth(points, n):
+    """`n` straight runs along a spline through `points`, for wire()."""
     spline = cq.Edge.makeSpline([cq.Vector(*p) for p in points])
-    pts = [spline.positionAt(i / float(segments)) for i in range(segments + 1)]
-    prof = cq.Wire.makeCircle(r, pts[0], (pts[1] - pts[0]).normalized())
-    return cq.Solid.sweep(prof, [], cq.Wire.makePolygon(pts), True, False, transitionMode="round")
+    return [spline.positionAt(i / float(n)).toTuple() for i in range(n + 1)]
+
+
+def arc(c, r, a0, a1, step=15.0, plane="xy", at=0.0):
+    """Points on a circle of radius `r` about `c` from a0 to a1 degrees, in
+    the xy plane (at z=`at`) or the yz / xz plane (at x / y = `at`)."""
+    n = max(1, int(round(abs(a1 - a0) / step)))
+    out = []
+    for i in range(n + 1):
+        a = math.radians(a0 + (a1 - a0) * i / n)
+        u, v = c[0] + r * math.cos(a), c[1] + r * math.sin(a)
+        out.append({"xy": (u, v, at), "yz": (at, u, v), "xz": (u, at, v)}[plane])
+    return out
+
+
+MOUNT_TOP = AXLE_Z + 6.2
+MOUNT_EDGE_R = 3.0               # rounding along the top edges of the mount
 
 
 def motor_mount():
+    """The green 3D-printed mount: a housing over each motor, hollow
+    underneath for the parts on the board (C10, C11, C16, U20), joined by
+    a strap at the back and the battery deck at the front."""
     m = Model("motor_mount")
-    top = AXLE_Z + 6.2
+    top = MOUNT_TOP
     for side in (0, 1):
         x0, x1 = MOUNT_X if side == 0 else sorted(mirror_x(x) for x in MOUNT_X)
-        blk = box(x0, x1, MOUNT_Y[0], MOUNT_Y[1], BOARD_T, top).edges("|X and >Z").fillet(3.0)
+        blk = box(x0, x1, MOUNT_Y[0], MOUNT_Y[1], BOARD_T, top).edges("|X and >Z").fillet(MOUNT_EDGE_R)
         tunnel = cq.Workplane("YZ").rect(12.2, 10.2).extrude(x1 - x0 + 2).translate((x0 - 1, AXLE_Y, AXLE_Z))
-        m.add("pla_green", blk.cut(tunnel))
-    # bridge between the housings behind the encoders, and the battery deck
-    m.add("pla_green", box(MOUNT_X[1], mirror_x(MOUNT_X[1]), MOUNT_Y[0], MOUNT_Y[0] + 4.0, BOARD_T, AXLE_Z - 3.5))
+        # open at the back and towards the middle, walls on the outside and the front
+        px0, px1 = (x0 + 1.6, x1 + 1.0) if side == 0 else (x0 - 1.0, x1 - 1.6)
+        pocket = box(px0, px1, MOUNT_Y[0] - 1.0, MOUNT_Y[1] - 1.6, BOARD_T - 0.1, AXLE_Z - 5.0)
+        m.add("pla_green", blk.cut(tunnel).cut(pocket))
+    # the strap over the motors' back ends (clear of U3 below it), and the deck
+    # (its back edge is rounded on the same circle as the housings', so the
+    # encoder leads lie over both alike)
+    sx0, sx1 = MOUNT_X[1], mirror_x(MOUNT_X[1])
+    yc, zc = MOUNT_Y[0] + MOUNT_EDGE_R, top - MOUNT_EDGE_R
+    corner = box(sx0 - 1, sx1 + 1, MOUNT_Y[0] - 1, yc, zc, top + 1).cut(
+        cq.Workplane("YZ").circle(MOUNT_EDGE_R).extrude(sx1 - sx0 + 4).translate((sx0 - 2, yc, zc)))
+    m.add("pla_green", box(sx0, sx1, MOUNT_Y[0], MOUNT_Y[0] + 2.9, top - 3.1, top).cut(corner))
     m.add("pla_green", box(MOUNT_X[1], mirror_x(MOUNT_X[1]), AXLE_Y + 8.0, MOUNT_Y[1], top - 2.0, top))
     return m
 
 
+# Encoder leads, as in the photo: each bundle leaves its socket outwards,
+# folds back under itself on top of the housing, runs to the back edge and
+# drops behind the mount; the two bundles cross there, each as three
+# stacked pairs, the right one above, and end in the far header from above.
 ENC_PITCH = 2.0
-LEFT_WIRES = ("white", "blue", "green", "yellow", "black", "red")     # front to back
+ENC_Y = AXLE_Y - 2.5             # centre of the encoder socket
+LEFT_WIRES = ("blue", "green", "yellow", "black", "red", "white")     # front to back
 RIGHT_WIRES = ("red", "black", "yellow", "green", "blue", "white")
+SOCKET_X = 33.1                  # outer face of the left encoder socket
 
 
 def encoder(side):
@@ -608,54 +658,90 @@ def encoder(side):
     m = Model("encoder_%d" % side)
     xb = 31.9 if side == 0 else mirror_x(32.9)
     m.add("pcb_green", box(xb, xb + 1.0, AXLE_Y - 6.0, AXLE_Y + 6.0, AXLE_Z - 4.8, AXLE_Z + 4.8))
-    cx0 = 33.1 if side == 0 else mirror_x(37.3)
-    m.add("white", box(cx0, cx0 + 4.2, AXLE_Y - 7.5, AXLE_Y + 7.5, AXLE_Z - 3.0, AXLE_Z + 3.5))
+    cx0 = SOCKET_X if side == 0 else mirror_x(SOCKET_X + 4.2)
+    m.add("white", box(cx0, cx0 + 4.2, ENC_Y - 7.5, ENC_Y + 7.5, AXLE_Z - 3.0, MOUNT_TOP + 4.0))
     return m
+
+
+def encoder_wire_paths():
+    """{(side, j): [points]} for the twelve encoder wires (left encoder to
+    H12, right encoder to H8); j counts from the front of the socket."""
+    top = MOUNT_TOP
+    gap = 2 * WIRE_R + 0.15                         # wire to wire, centre to centre
+    z_lo = top + WIRE_R + 0.1                       # resting on the housing
+    z_hi = z_lo + gap                               # the run on top of it
+    yc, zc = MOUNT_Y[0] + MOUNT_EDGE_R, top - MOUNT_EDGE_R   # the mount's rounded back edge
+    r_edge = z_lo - zc                              # the leads' bend over it
+    y_back = yc - r_edge - 0.8                      # where they turn back under the mount
+    paths = {}
+    for side in (0, 1):
+        f = (lambda p: p) if side == 0 else (lambda p: (mirror_x(p[0]), p[1], p[2]))
+        layers = (9.7, 9.7 + gap) if side == 0 else (9.7 + 2 * gap, 9.7 + 3 * gap)   # right bundle on top
+        for j in range(6):
+            pair, upper = divmod(j, 2)
+            z = layers[upper]
+            y = ENC_Y + (2.5 - j) * ENC_PITCH             # socket contact
+            yh = 6.86 + (2.5 - j) * 2.0                   # header socket contact
+            x_leg = SOCKET_X - WIRE_R - 0.1 - gap * j     # where it runs back
+            x_fold = SOCKET_X - WIRE_R - 0.1 - gap * 5 - 1.2
+            pts = [(SOCKET_X, y, z_hi), (x_fold, y, z_hi)]
+            pts += arc((x_fold, (z_hi + z_lo) / 2), gap / 2, 90, 270, 30, "xz", y)
+            pts += arc((x_leg - 1.0, y - 1.0), 1.0, 90, 0, 30, "xy", z_lo)
+            pts.append((x_leg, yc, z_lo))
+            pts += arc((yc, zc), r_edge, 90, 180, 15, "yz", x_leg)
+            pts += arc((y_back, z + 0.8), 0.8, 0, -90, 30, "yz", x_leg)     # down, then back
+            rad = 1.2 + gap * pair                        # the pair turns towards the far side
+            pts += arc((x_leg + rad, y_back), rad, 180, 270, 15, "xy", z)
+            lane = y_back - rad
+            peel = (55.5, 54.0, 52.5)[pair]               # where it turns down to its pin
+            pts += [(peel, lane - 1.0, z), (57.6, yh, z)]
+            pts += arc((57.6, z - 1.2), 1.2, 90, 0, 30, "xz", yh)       # and straight down into it
+            pts.append((58.8, yh, 6.3))
+            paths[(side, j)] = [f(p) for p in pts]
+    return paths
 
 
 def encoder_wires():
-    """Six wires from each encoder over its motor housing to the far header
-    (left encoder to H12, right encoder to H8), crossing behind the mount."""
     m = Model("encoder_wires")
-    top = AXLE_Z + 6.2
-    for side, cols in ((0, LEFT_WIRES), (1, RIGHT_WIRES)):
-        f = (lambda x: x) if side == 0 else mirror_x
-        hdr_x = 58.8 if side == 0 else 21.72                    # H12 / H8
-        lift = 0.0 if side == 0 else 1.5                        # the right bundle crosses on top
-        for i, col in enumerate(cols):
-            y = AXLE_Y + (2.5 - i) * ENC_PITCH
-            yh = 6.86 + (2.5 - i) * 2.0                         # header socket
-            pts = [(f(35.2), y, AXLE_Z + 3.0), (f(35.2), y, AXLE_Z + 5.5),
-                   (f(31.5), y - 0.5, top + 1.6), (f(25.0), y - 3.0, top + 1.2),
-                   (f(21.0), y - 7.5, top + 0.8),
-                   (f(20.0), MOUNT_Y[0] - 1.5, top - 2.5),
-                   (f(22.5), 15.5 - 1.3 * i, 9.5 + lift),
-                   (f(32.0), 14.5 - 1.3 * i, 8.0 + lift),
-                   (f(49.0), 14.0 - 1.3 * i, 8.0 + lift),
-                   (hdr_x - 2.5 if side == 0 else hdr_x + 2.5, yh + 0.4, 9.0),
-                   (hdr_x - 0.4 if side == 0 else hdr_x + 0.4, yh, 7.6),
-                   (hdr_x, yh, 6.0)]
-            m.add("wire_" + col, wire(pts))
+    for (side, j), pts in sorted(encoder_wire_paths().items()):
+        m.add("wire_" + (LEFT_WIRES, RIGHT_WIRES)[side][j], wire(pts))
     return m
+
+
+BATTERY_Z = AXLE_Z + 6.4          # underside of the cells, on the mount
+
+
+def battery_lead_paths():
+    """{(side, colour): [points]}: the battery leads, from the plugs in
+    H6 (left) and H7 (right) round the mount to the battery's ends."""
+    z0 = BATTERY_Z
+    paths = {}
+    for side, hx, sign in ((0, 14.22, 1), (1, 66.29, -1)):
+        f = (lambda x: x) if side == 0 else mirror_x
+        ex = 20.4 if side == 0 else 61.0
+        for col, dy in (("red", 1.0), ("black", -1.0)):
+            o = 1.1 * dy                # side by side, red on the outside of the bend
+            back = dy * sign > 0        # the lead in the plug's back pin passes over the other
+            pts = [(hx, 56.26 + dy * sign, 8.2), (hx, 56.26 + dy * sign, 13.0 if back else 10.4),
+                   (f(12.4 - o), 51.0 - (0.0 if back else 1.5), 13.0 if back else 11.2),
+                   (f(10.4 - o), 45.0, 14.2),
+                   (f(14.0 - 0.7 * o), 40.4 - 0.7 * o, z0 + 1.0), (f(18.5), 39.6 - o, z0 + 2.6),
+                   (ex + (0.6 if side else -0.6), 39.6 - o, z0 + 3.0)]
+            paths[(side, col)] = smooth(pts, 16)
+    return paths
 
 
 def battery():
     """300 mAh 2S LiPo: two pouch cells taped together, resting on the mount,
     leads to the JST PH sockets H6 (left) and H7 (right)."""
     m = Model("battery")
-    z0 = AXLE_Z + 6.4
+    z0 = BATTERY_Z
     for (y0, y1, h) in ((35.7, 44.6, 6.6), (44.4, 59.0, 6.0)):
-        cell = box(20.4, 61.0, y0, y1, z0, z0 + h).edges("|X").fillet(2.9).edges("|Y").fillet(1.2)
+        cell = box(20.4, 61.0, y0, y1, z0, z0 + h).edges("|X").fillet(2.0).edges("|Y").fillet(1.2)
         m.add("lipo", cell)
-    for side, hx, sign in ((0, 14.22, 1), (1, 66.29, -1)):
-        f = (lambda x: x) if side == 0 else mirror_x
-        ex = 20.4 if side == 0 else 61.0
-        for col, dy in (("red", 1.0), ("black", -1.0)):
-            pts = [(hx, 56.26 + dy * sign, 8.2), (hx, 56.26 + dy * sign, 10.8),
-                   (f(12.4), 51.0 + dy * 0.7, 12.0), (f(10.6), 45.0 + dy * 0.7, 13.5),
-                   (f(14.0), 40.4 + dy * 0.7, z0 + 1.0), (f(18.5), 39.6 + dy * 0.7, z0 + 2.6),
-                   (ex + (0.6 if side else -0.6), 39.6 + dy * 0.7, z0 + 3.0)]
-            m.add("wire_" + col, wire(pts))
+    for (side, col), pts in battery_lead_paths().items():
+        m.add("wire_" + col, wire(pts))
+    for hx, sign in ((14.22, 1), (66.29, -1)):
         # the plug in the socket (jst_ph2_vertical, turned with the footprint)
         px = hx + 0.5 * sign
         m.add("white", box(px - 1.95, px + 1.95, 56.26 - 2.4, 56.26 + 2.4, BOARD_T + 1.0, BOARD_T + 7.4))
@@ -663,8 +749,9 @@ def battery():
 
 
 def front_arcs():
-    """Matte black over the outer band of both front arcs, where the sensors
-    lie (it keeps their light out of the board); measured from the photo."""
+    """The glossy black coat over the outer band of both front arcs, where the
+    sensors lie in it (it keeps their light out of the board); measured from
+    the photo."""
     m = Model("front_arcs")
     z0 = BOARD_T + 0.06
 
