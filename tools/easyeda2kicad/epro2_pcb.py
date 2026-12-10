@@ -217,7 +217,7 @@ class Converter(object):
                         else:
                             poly = epro2.rect_points(b["centerX"] - dp["width"] / 2.0,
                                                      b["centerY"] + dp["height"] / 2.0, dp["width"], dp["height"])
-                        smd_pads.append((poly, b["num"], pad_nets.get(h["id"])))
+                        smd_pads.append((poly, (b["centerX"], b["centerY"]), b["num"], pad_nets.get(h["id"])))
                     else:
                         n_th += 1
             elif t == "VIA":
@@ -312,6 +312,17 @@ class Converter(object):
         tse = b.get("topSolderExpansion")
         if tse is not None:
             p.SetLocalSolderMaskMargin(nm(mil(tse)))
+        if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
+            # EasyEDA turns a pad's own paste off with a huge negative
+            # expansion and draws the stencil opening as a separate fill
+            # (kept on F.Paste by build_footprint).
+            pe = b.get("bottomPasteExpansion" if lid == 2 else "topPasteExpansion")
+            if pe is not None and pe <= -min(dp["width"], dp["height"]) / 2.0:
+                layers = p.GetLayerSet()
+                layers.RemoveLayer(pcbnew.B_Paste if lid == 2 else pcbnew.F_Paste)
+                p.SetLayerSet(layers)
+            elif pe:
+                p.SetLocalSolderPasteMargin(nm(mil(pe)))
         n = self.net(net_name)
         if n is not None:
             p.SetNet(n)
@@ -325,10 +336,9 @@ class Converter(object):
         pos = (b["centerX"], b["centerY"])
         num, net_name = "", b.get("netName") or None
         best = None
-        for poly, pnum, pnet in smd_pads:
+        for poly, (cx, cy), pnum, pnet in smd_pads:
             xs = [v[0] for v in poly]
             ys = [v[1] for v in poly]
-            cx, cy = sum(xs) / 4.0, sum(ys) / 4.0
             size = max(max(xs) - min(xs), max(ys) - min(ys))
             dist = math.hypot(pos[0] - cx, pos[1] - cy)
             if dist <= 1.5 * size and (best is None or dist < best[0]):
@@ -507,14 +517,15 @@ class Converter(object):
 
     def make_mounting_hole(self, b):
         idx = len([f for f in self.board.GetFootprints() if f.GetReference().startswith("MH")]) + 1
+        prims = epro2.parse_path(epro2.subpaths(b["path"])[0])
+        drill = 2 * mil(prims[0][2])
         fp = pcbnew.FOOTPRINT(self.board)
-        fp.SetFPID(pcbnew.LIB_ID(self.lib, "MountingHole_NPTH"))
+        fp.SetFPID(pcbnew.LIB_ID(self.lib, "MountingHole_NPTH_%.2fmm" % drill))
         fp.SetReference("MH%d" % idx)
         fp.SetValue("MountingHole")
         fp.Reference().SetVisible(False)
         fp.Value().SetVisible(False)
         fp.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_BOARD_ONLY)
-        prims = epro2.parse_path(epro2.subpaths(b["path"])[0])
         c = prims[0][1]
         self.make_npth_from_fill(fp, {"path": [["CIRCLE", 0, 0, prims[0][2]]]}, self.lpt)
         self.board.Add(fp)
@@ -578,14 +589,16 @@ class Converter(object):
                 p.SetNetCode(0)
             io.FootprintSave(pretty_dir, fp)
             done.add(name)
-        # the NPTH used for board mounting holes
-        mh = [f for f in self.board.GetFootprints() if f.GetFPID().GetLibItemName() == "MountingHole_NPTH"]
-        if mh:
-            fp = pcbnew.FOOTPRINT(mh[0])
-            fp.SetOrientation(deg(0))
-            fp.SetPosition(pcbnew.VECTOR2I(0, 0))
-            fp.SetReference("REF**")
-            io.FootprintSave(pretty_dir, fp)
+        # the NPTHs used for board mounting holes, one per drill size
+        for f in self.board.GetFootprints():
+            name = str(f.GetFPID().GetLibItemName())
+            if name.startswith("MountingHole_NPTH") and name not in done:
+                fp = pcbnew.FOOTPRINT(f)
+                fp.SetOrientation(deg(0))
+                fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+                fp.SetReference("REF**")
+                io.FootprintSave(pretty_dir, fp)
+                done.add(name)
         return sorted(done)
 
 

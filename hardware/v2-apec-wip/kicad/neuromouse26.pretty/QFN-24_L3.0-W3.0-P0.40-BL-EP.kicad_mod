@@ -505,7 +505,7 @@
 	(pad "1" smd custom
 		(at -0.999744 1.42748)
 		(size 0.099987 0.099987)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(options
 			(clearance outline)
@@ -526,7 +526,7 @@
 	(pad "2" smd rect
 		(at -0.599948 1.42748)
 		(size 0.199999 0.505002)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "40d6c66c-5c07-41ac-9214-efd170f7a8f4")
@@ -534,7 +534,7 @@
 	(pad "3" smd rect
 		(at -0.199898 1.42748)
 		(size 0.199999 0.505002)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "4d043c0b-4b9a-4be3-b280-252c4eba9cb9")
@@ -542,7 +542,7 @@
 	(pad "4" smd rect
 		(at 0.199898 1.42748)
 		(size 0.199999 0.505002)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "915ccf38-5c1c-480d-b86b-9f7c2d894603")
@@ -550,7 +550,7 @@
 	(pad "5" smd rect
 		(at 0.599948 1.42748)
 		(size 0.199999 0.505002)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "c5f41856-8537-4be8-9a4f-203d90285d66")
@@ -558,7 +558,7 @@
 	(pad "6" smd custom
 		(at 0.999998 1.42748)
 		(size 0.099999 0.099999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(options
 			(clearance outline)
@@ -578,7 +578,7 @@
 	(pad "7" smd custom
 		(at 1.42748 0.999998)
 		(size 0.099987 0.099987)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(options
 			(clearance outline)
@@ -599,7 +599,7 @@
 	(pad "8" smd rect
 		(at 1.42748 0.599948)
 		(size 0.505002 0.199999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "015f409c-5f11-40e3-b0c4-7e20e132b28f")
@@ -607,7 +607,7 @@
 	(pad "9" smd rect
 		(at 1.42748 0.199898)
 		(size 0.505002 0.199999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "252104f2-ec94-45d8-a298-1a93469fd125")
@@ -615,7 +615,7 @@
 	(pad "10" smd rect
 		(at 1.42748 -0.199898)
 		(size 0.505002 0.199999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "4ca755be-7c04-4fca-8959-656fe2918c22")
@@ -623,7 +623,7 @@
 	(pad "11" smd rect
 		(at 1.42748 -0.599948)
 		(size 0.505002 0.199999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "21f95495-ef42-4bdc-84f0-9beea1be3cf6")
@@ -631,7 +631,7 @@
 	(pad "12" smd custom
 		(at 1.42748 -0.999998)
 		(size 0.099961 0.099961)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(options
 			(clearance outline)
@@ -652,7 +652,7 @@
 	(pad "13" smd custom
 		(at 0.999998 -1.42748)
 		(size 0.099999 0.099999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(options
 			(clearance outline)
@@ -672,7 +672,7 @@
 	(pad "14" smd rect
 		(at 0.599948 -1.42748)
 		(size 0.199999 0.505002)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "30a669ba-8921-4bb3-bb9c-26a12cb1682c")
@@ -680,7 +680,7 @@
 	(pad "15" smd rect
 		(at 0.199898 -1.42748)
 		(size 0.199999 0.505002)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "864adf57-dbc8-41b0-a9c6-0ef8806a5a7e")
@@ -688,7 +688,7 @@
 	(pad "16" smd rect
 		(at -0.199898 -1.42748)
 		(size 0.199999 0.505002)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "99628f0b-4599-41db-a606-351adc2b2aa1")
@@ -696,7 +696,7 @@
 	(pad "17" smd rect
 		(at -0.599948 -1.42748)
 		(size 0.199999 0.505002)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "226ea2a5-c671-4324-8bef-f9563734bb66")
@@ -704,7 +704,7 @@
 	(pad "18" smd custom
 		(at -0.999998 -1.42748)
 		(size 0.099999 0.099999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(options
 			(clearance outline)
@@ -724,7 +724,7 @@
 	(pad "19" smd custom
 		(at -1.42748 -0.999998)
 		(size 0.099999 0.099999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(options
 			(clearance outline)
@@ -744,7 +744,7 @@
 	(pad "20" smd rect
 		(at -1.42748 -0.599948)
 		(size 0.505002 0.199999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "18762e22-6e89-47ff-a232-8840beeac35e")
@@ -752,7 +752,7 @@
 	(pad "21" smd rect
 		(at -1.42748 -0.199898)
 		(size 0.505002 0.199999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "141e03b4-4d7a-4252-a615-fb0b73ec92d2")
@@ -760,7 +760,7 @@
 	(pad "22" smd rect
 		(at -1.42748 0.199898)
 		(size 0.505002 0.199999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "d7b79864-77a2-453a-83a3-03425c3dc933")
@@ -768,7 +768,7 @@
 	(pad "23" smd rect
 		(at -1.42748 0.599948)
 		(size 0.505002 0.199999)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "e8f57a07-525c-4802-a3c6-90973be64bea")
@@ -776,7 +776,7 @@
 	(pad "24" smd custom
 		(at -1.42748 0.999998)
 		(size 0.099961 0.099961)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(options
 			(clearance outline)
@@ -796,7 +796,7 @@
 	(pad "25" smd rect
 		(at 0 0)
 		(size 1.699996 1.699996)
-		(layers "F.Cu" "F.Mask" "F.Paste")
+		(layers "F.Cu" "F.Mask")
 		(solder_mask_margin 0.0508)
 		(thermal_bridge_angle 45)
 		(uuid "16064b59-836f-4c7c-956b-3b097963c5f7")

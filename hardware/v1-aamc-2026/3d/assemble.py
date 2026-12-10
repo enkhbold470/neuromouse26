@@ -1,12 +1,12 @@
-"""Join KiCad's board STEP and the drive train into one STEP file.
+"""Join KiCad's board STEP and the robot's other parts into one STEP file.
 
-    python assemble.py BOARD.step DRIVETRAIN.step OUT.step
+    python assemble.py BOARD.step PARTS.step OUT.step
 
 BOARD.step comes from `kicad-cli pcb export step --drill-origin ...`, whose
 origin is the EasyEDA board origin (the converter puts KiCad's drill origin
 there) with the board's bottom face at Z=0 -- the frame make_models.py draws
-the drive train in.  Both files are read into one OpenCascade XCAF document,
-so names and colours are kept.  Needs OCP (installed with CadQuery).
+the robot's other parts in.  Both files are read into one OpenCascade XCAF
+document, so names and colours are kept.  Needs OCP (installed with CadQuery).
 """
 
 import sys

@@ -218,6 +218,9 @@
 				)
 			)
 		)
+		(path "/00e17b18-23ab-5866-8406-5dc13a52fac9")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -406,7 +409,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -415,7 +418,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -509,6 +512,9 @@
 				)
 			)
 		)
+		(path "/6764e8ca-9e8a-588b-a575-b64c1c47db32")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -699,7 +705,7 @@
 		(pad "1" smd rect
 			(at -1.59258 0 180)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "VDDA")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -708,7 +714,7 @@
 		(pad "2" smd rect
 			(at 1.59258 0 180)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -802,6 +808,9 @@
 				)
 			)
 		)
+		(path "/d83f88d5-5541-5280-8edd-3fc5633ce6a3")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1028,6 +1037,9 @@
 				)
 			)
 		)
+		(path "/fba9e563-63ad-5912-b17d-24313f20be58")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1216,7 +1228,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "XIN")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -1225,7 +1237,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -1319,6 +1331,9 @@
 				)
 			)
 		)
+		(path "/8358d568-9fa5-5b15-80a3-c02acc261f19")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1463,7 +1478,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BAT_SENSE")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -1472,7 +1487,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -1566,6 +1581,9 @@
 				)
 			)
 		)
+		(path "/04e182d2-bcea-5f4b-a243-8fa24bd180d9")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -1710,7 +1728,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IR_SL")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -1719,7 +1737,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -1727,7 +1745,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_2.29mm"
 		(layer "F.Cu")
 		(uuid "091ae4bf-f4c5-4302-bbde-c77c38ccc712")
 		(at 96.3668 122.0054)
@@ -1872,6 +1890,9 @@
 				)
 			)
 		)
+		(path "/5a777b5e-e999-5065-892f-9baa597acbf2")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2149,6 +2170,9 @@
 				)
 			)
 		)
+		(path "/7fb82559-b710-5283-bbb0-5790a8f64511")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2400,6 +2424,9 @@
 				)
 			)
 		)
+		(path "/53c7aec0-99c7-5521-916c-1679d03e6626")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2638,6 +2665,9 @@
 				)
 			)
 		)
+		(path "/24daeeed-85f5-545e-b89c-70c14046751c")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -2782,7 +2812,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "RUN")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -2791,7 +2821,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -2885,6 +2915,9 @@
 				)
 			)
 		)
+		(path "/37db76fc-260f-5e08-a63c-4c7db2c98e3b")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3073,7 +3106,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -3082,7 +3115,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -3176,6 +3209,9 @@
 				)
 			)
 		)
+		(path "/378faf49-9990-5012-af5e-7184081e7de6")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3364,7 +3400,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -3373,7 +3409,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -3467,6 +3503,9 @@
 				)
 			)
 		)
+		(path "/b5908b3d-d41a-5af0-83a2-49cc60309639")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -3842,6 +3881,9 @@
 				)
 			)
 		)
+		(path "/c00404a0-33f2-5cf5-8925-bc1eb6df292a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4120,6 +4162,9 @@
 				)
 			)
 		)
+		(path "/34da1fd3-ca7e-5064-986f-9f9c6af60746")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4308,7 +4353,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -4317,7 +4362,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -4411,6 +4456,9 @@
 				)
 			)
 		)
+		(path "/2805b8c3-669e-5ba3-856d-6132dde0e46b")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4555,7 +4603,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "+5V")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -4564,7 +4612,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/EFL_A")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -4658,6 +4706,9 @@
 				)
 			)
 		)
+		(path "/ba7465b8-a087-507c-aab9-33f17e5095dd")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -4922,6 +4973,9 @@
 				)
 			)
 		)
+		(path "/474cd32a-a7a7-531d-a193-8903628ab2d7")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5289,6 +5343,9 @@
 				)
 			)
 		)
+		(path "/2bf0cd2c-9f0c-52c5-b7ab-5a10e8d26d26")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5477,7 +5534,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -5486,7 +5543,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -5580,6 +5637,9 @@
 				)
 			)
 		)
+		(path "/eacff807-0eb5-55a5-a93c-2c7e31421045")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -5724,7 +5784,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "LED_STAT")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -5733,7 +5793,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/LED_A")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -5827,6 +5887,9 @@
 				)
 			)
 		)
+		(path "/a251bf83-f637-519e-842f-3ea5d2c4b83a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6015,7 +6078,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "NRST")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6024,7 +6087,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6118,6 +6181,9 @@
 				)
 			)
 		)
+		(path "/d31cabab-22c0-53af-9c73-74dcdd7fa4a9")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -6578,7 +6644,7 @@
 		(pad "1" smd custom
 			(at -0.999744 1.42748 180)
 			(size 0.099987 0.099987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad1)")
 			(solder_mask_margin 0.0508)
 			(options
@@ -6600,7 +6666,7 @@
 		(pad "2" smd rect
 			(at -0.599948 1.42748 180)
 			(size 0.199999 0.505002)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad2)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6609,7 +6675,7 @@
 		(pad "3" smd rect
 			(at -0.199898 1.42748 180)
 			(size 0.199999 0.505002)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad3)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6618,7 +6684,7 @@
 		(pad "4" smd rect
 			(at 0.199898 1.42748 180)
 			(size 0.199999 0.505002)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad4)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6627,7 +6693,7 @@
 		(pad "5" smd rect
 			(at 0.599948 1.42748 180)
 			(size 0.199999 0.505002)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad5)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6636,7 +6702,7 @@
 		(pad "6" smd custom
 			(at 0.999998 1.42748 180)
 			(size 0.099999 0.099999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad6)")
 			(solder_mask_margin 0.0508)
 			(options
@@ -6657,7 +6723,7 @@
 		(pad "7" smd custom
 			(at 1.42748 0.999998 180)
 			(size 0.099987 0.099987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-AUX_CL-Pad7)")
 			(solder_mask_margin 0.0508)
 			(options
@@ -6679,7 +6745,7 @@
 		(pad "8" smd rect
 			(at 1.42748 0.599948 180)
 			(size 0.505002 0.199999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6688,7 +6754,7 @@
 		(pad "9" smd rect
 			(at 1.42748 0.199898 180)
 			(size 0.505002 0.199999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IMU_MISO")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6697,7 +6763,7 @@
 		(pad "10" smd rect
 			(at 1.42748 -0.199898 180)
 			(size 0.505002 0.199999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/REGOUT")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6706,7 +6772,7 @@
 		(pad "11" smd rect
 			(at 1.42748 -0.599948 180)
 			(size 0.505002 0.199999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6715,7 +6781,7 @@
 		(pad "12" smd custom
 			(at 1.42748 -0.999998 180)
 			(size 0.099961 0.099961)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IMU_INT")
 			(solder_mask_margin 0.0508)
 			(options
@@ -6737,7 +6803,7 @@
 		(pad "13" smd custom
 			(at 0.999998 -1.42748 180)
 			(size 0.099999 0.099999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(options
@@ -6758,7 +6824,7 @@
 		(pad "14" smd rect
 			(at 0.599948 -1.42748 180)
 			(size 0.199999 0.505002)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad14)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6767,7 +6833,7 @@
 		(pad "15" smd rect
 			(at 0.199898 -1.42748 180)
 			(size 0.199999 0.505002)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad15)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6776,7 +6842,7 @@
 		(pad "16" smd rect
 			(at -0.199898 -1.42748 180)
 			(size 0.199999 0.505002)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad16)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6785,7 +6851,7 @@
 		(pad "17" smd rect
 			(at -0.599948 -1.42748 180)
 			(size 0.199999 0.505002)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-NC-Pad17)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6794,7 +6860,7 @@
 		(pad "18" smd custom
 			(at -0.999998 -1.42748 180)
 			(size 0.099999 0.099999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(options
@@ -6815,7 +6881,7 @@
 		(pad "19" smd custom
 			(at -1.42748 -0.999998 180)
 			(size 0.099999 0.099999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-RESV-Pad19)")
 			(solder_mask_margin 0.0508)
 			(options
@@ -6836,7 +6902,7 @@
 		(pad "20" smd rect
 			(at -1.42748 -0.599948 180)
 			(size 0.505002 0.199999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6845,7 +6911,7 @@
 		(pad "21" smd rect
 			(at -1.42748 -0.199898 180)
 			(size 0.505002 0.199999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "unconnected-(U5-AUX_DA-Pad21)")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6854,7 +6920,7 @@
 		(pad "22" smd rect
 			(at -1.42748 0.199898 180)
 			(size 0.505002 0.199999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IMU_CS")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6863,7 +6929,7 @@
 		(pad "23" smd rect
 			(at -1.42748 0.599948 180)
 			(size 0.505002 0.199999)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IMU_SCLK")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6872,7 +6938,7 @@
 		(pad "24" smd custom
 			(at -1.42748 0.999998 180)
 			(size 0.099961 0.099961)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IMU_MOSI")
 			(solder_mask_margin 0.0508)
 			(options
@@ -6894,7 +6960,7 @@
 		(pad "25" smd rect
 			(at 0 0 180)
 			(size 1.699996 1.699996)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -6988,6 +7054,9 @@
 				)
 			)
 		)
+		(path "/54487ad9-ec5c-5736-a3ed-d14e28fd4625")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7176,7 +7245,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/REGOUT")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -7185,7 +7254,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -7279,6 +7348,9 @@
 				)
 			)
 		)
+		(path "/c136ddb1-70f0-5ee9-bbb8-c006f2afbe0f")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7467,7 +7539,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "DC-VM")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -7476,7 +7548,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -7570,6 +7642,9 @@
 				)
 			)
 		)
+		(path "/82d044e1-e9f6-50a9-bd23-209a6509ec86")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -7821,6 +7896,9 @@
 				)
 			)
 		)
+		(path "/685cc164-400f-5e8b-85f1-eb83202710b1")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8011,6 +8089,9 @@
 				)
 			)
 		)
+		(path "/12ea2c66-06d7-509a-a60f-319fbe9e1c25")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8158,6 +8239,9 @@
 				)
 			)
 		)
+		(path "/9592a3fc-bf0c-5816-88c6-32dd358ab638")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8329,7 +8413,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_2.29mm"
 		(layer "F.Cu")
 		(uuid "38daa1d2-41a1-48ab-a170-bd0014433d58")
 		(at 119.684 145.348)
@@ -8474,6 +8558,9 @@
 				)
 			)
 		)
+		(path "/b6b31a65-65aa-5ed9-9b6c-5c8e709f27aa")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -8662,7 +8749,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BAT_SENSE")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -8671,7 +8758,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -8765,6 +8852,9 @@
 				)
 			)
 		)
+		(path "/a78649de-64e8-5969-94d9-48a218608d8b")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9043,6 +9133,9 @@
 				)
 			)
 		)
+		(path "/a6439128-fe75-5860-b5ad-c5c393789694")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -9231,7 +9324,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -9240,7 +9333,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -9334,6 +9427,9 @@
 				)
 			)
 		)
+		(path "/312af1a5-fd59-5b5d-bac6-2403b16de80a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10172,6 +10268,9 @@
 				)
 			)
 		)
+		(path "/d55d1585-06d6-5637-8052-55c935e2637f")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10316,7 +10415,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "UART_RX")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -10325,7 +10424,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -10333,7 +10432,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_3.45mm"
 		(layer "F.Cu")
 		(uuid "45afda7a-2c4e-4029-8bb1-22abbd3bd018")
 		(at 127.7358 185.0482)
@@ -10478,6 +10577,9 @@
 				)
 			)
 		)
+		(path "/32434668-49fa-5c58-b22c-76df15bc4fd9")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10622,7 +10724,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "DC-VM")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -10631,7 +10733,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BAT_SENSE")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -10725,6 +10827,9 @@
 				)
 			)
 		)
+		(path "/81014d0e-a6ad-5ac0-931d-77ff2187e884")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -10869,7 +10974,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "DRV_FAULT")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -10878,7 +10983,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -10972,6 +11077,9 @@
 				)
 			)
 		)
+		(path "/7e7d6a66-c113-5748-a3c3-10cd8c8d83c6")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11116,7 +11224,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BOOT1")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -11125,7 +11233,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -11219,6 +11327,9 @@
 				)
 			)
 		)
+		(path "/cd171c54-d317-5a0e-b5d6-684453733997")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11445,6 +11556,9 @@
 				)
 			)
 		)
+		(path "/72ebefc7-a6f0-572e-be5b-08ca69dff745")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11633,7 +11747,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -11642,7 +11756,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -11736,6 +11850,9 @@
 				)
 			)
 		)
+		(path "/632b88db-3817-56b3-a820-4ccd32a12b2d")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -11880,7 +11997,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BUZZER")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -11889,7 +12006,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BUZ_GATE")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -11983,6 +12100,9 @@
 				)
 			)
 		)
+		(path "/2be5e077-d53a-54c1-9211-126ddfcb3efe")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12457,6 +12577,9 @@
 				)
 			)
 		)
+		(path "/08e3896e-e0d7-5372-bd6c-5e5c37c8dfaa")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12645,7 +12768,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -12654,7 +12777,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -12748,6 +12871,9 @@
 				)
 			)
 		)
+		(path "/0b27b65e-d574-59b3-b001-b266bbcc5c5f")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -12892,7 +13018,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BUZ_GATE")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -12901,7 +13027,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -12959,6 +13085,9 @@
 				)
 			)
 		)
+		(path "/b473974f-292c-560e-a50c-04963513bf02")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13106,6 +13235,9 @@
 				)
 			)
 		)
+		(path "/bd57dce6-0a61-565a-89d6-f2d551f1e221")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13294,7 +13426,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -13303,7 +13435,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -13397,6 +13529,9 @@
 				)
 			)
 		)
+		(path "/650b0422-835d-5525-ac7c-30ca57998ea7")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13585,7 +13720,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -13594,7 +13729,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -13688,6 +13823,9 @@
 				)
 			)
 		)
+		(path "/5e475f16-48fd-5e85-baf8-1cc783f988c6")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -13876,7 +14014,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "MOTA1")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -13885,7 +14023,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "MOTA2")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -13893,7 +14031,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_3.45mm"
 		(layer "F.Cu")
 		(uuid "61019a0f-7529-46d2-8b93-a09152abf012")
 		(at 127.7358 141.7412)
@@ -14038,6 +14176,9 @@
 				)
 			)
 		)
+		(path "/dec0feba-1fcc-51a7-9e44-f3b976c7476c")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14388,6 +14529,9 @@
 				)
 			)
 		)
+		(path "/3498c0c6-fd20-5437-b6c3-ed898086593a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14614,6 +14758,9 @@
 				)
 			)
 		)
+		(path "/137a58ad-2183-5a4b-a8f6-69b67b60d1d0")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -14804,7 +14951,7 @@
 		(pad "1" smd rect
 			(at -1.59258 0)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "VCAP_1")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -14813,7 +14960,7 @@
 		(pad "2" smd rect
 			(at 1.59258 0)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -14907,6 +15054,9 @@
 				)
 			)
 		)
+		(path "/6384c5a3-6093-514c-839d-2987c1d3d435")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15051,7 +15201,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "+5V")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -15060,7 +15210,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/ESL_A")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -15154,6 +15304,9 @@
 				)
 			)
 		)
+		(path "/32d7415e-92b4-5e22-a5b8-8c5400dc9b0f")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15298,7 +15451,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IR_FR")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -15307,7 +15460,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -15401,6 +15554,9 @@
 				)
 			)
 		)
+		(path "/278a7527-c9b1-544d-abe3-c650978d817e")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15694,6 +15850,9 @@
 				)
 			)
 		)
+		(path "/b3849e0b-091f-5736-8f51-bdb8e1588352")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -15882,7 +16041,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "+5V")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -15891,7 +16050,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -15985,6 +16144,9 @@
 				)
 			)
 		)
+		(path "/157cc995-543c-5302-a162-c5b3867eaa40")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16173,7 +16335,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -16182,7 +16344,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -16276,6 +16438,9 @@
 				)
 			)
 		)
+		(path "/f6162d91-58a0-5cab-b73c-0ca750631ef4")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16514,6 +16679,9 @@
 				)
 			)
 		)
+		(path "/39a9121b-38b1-5c41-b759-0043ea621b54")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16658,7 +16826,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BOOT0")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -16667,7 +16835,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -16761,6 +16929,9 @@
 				)
 			)
 		)
+		(path "/0e541005-1c8e-5e90-a642-6fac7ce64975")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -16949,7 +17120,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -16958,7 +17129,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -17052,6 +17223,9 @@
 				)
 			)
 		)
+		(path "/5f9a6293-01cf-56f2-9c8a-4f349b956e2a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17419,6 +17593,9 @@
 				)
 			)
 		)
+		(path "/2f83f17c-1a46-578a-8155-8ee053b87ef1")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17563,7 +17740,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "+5V")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -17572,7 +17749,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/EFR_A")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -17666,6 +17843,9 @@
 				)
 			)
 		)
+		(path "/05c9c5a2-3091-54b0-a836-95c0789cd7c9")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -17854,7 +18034,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "DC-VM")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -17863,7 +18043,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -17957,6 +18137,9 @@
 				)
 			)
 		)
+		(path "/7a982ea2-c448-5819-9fb6-0855be72a652")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18145,7 +18328,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -18154,7 +18337,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -18248,6 +18431,9 @@
 				)
 			)
 		)
+		(path "/a8a18fc8-1b31-57b3-9035-b545a31748c5")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18436,7 +18622,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -18445,7 +18631,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -18539,6 +18725,9 @@
 				)
 			)
 		)
+		(path "/75bc3589-ab38-5433-8486-07e02523a7a3")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18803,6 +18992,9 @@
 				)
 			)
 		)
+		(path "/6ae3bc93-8aef-52ff-8e02-b7a805f2dc39")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -18991,7 +19183,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -19000,7 +19192,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -19094,6 +19286,9 @@
 				)
 			)
 		)
+		(path "/8f6ca1c3-8cd6-55c3-8b98-aea2bf579b78")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19338,6 +19533,9 @@
 				)
 			)
 		)
+		(path "/d893b0c4-001d-5dce-94cc-5bcc00b8bf0c")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19564,6 +19762,9 @@
 				)
 			)
 		)
+		(path "/f703edcf-0ed3-5670-b144-7472b4bcd2e2")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -19752,7 +19953,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -19761,7 +19962,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -19855,6 +20056,9 @@
 				)
 			)
 		)
+		(path "/2e37c8e1-a9f1-51d8-8c06-87db3d9838b7")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20043,7 +20247,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -20052,7 +20256,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -20146,6 +20350,9 @@
 				)
 			)
 		)
+		(path "/b7c8731f-89a1-5edb-a53d-787f450f4029")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20425,6 +20632,9 @@
 				)
 			)
 		)
+		(path "/768cea00-28f1-55ef-a77b-ee8fd3a25a41")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20613,7 +20823,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -20622,7 +20832,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -20716,6 +20926,9 @@
 				)
 			)
 		)
+		(path "/1ffa9ff5-5334-5246-b2ae-5c4b03dae100")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -20904,7 +21117,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -20913,7 +21126,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -21007,6 +21220,9 @@
 				)
 			)
 		)
+		(path "/6d82d9df-c56a-5668-a43c-9447e44e5317")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21195,7 +21411,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -21204,7 +21420,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -21298,6 +21514,9 @@
 				)
 			)
 		)
+		(path "/a8b3717c-f40f-523e-8f2c-ae7bb9dc9ae7")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21486,7 +21705,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -21495,7 +21714,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -21589,6 +21808,9 @@
 				)
 			)
 		)
+		(path "/09188394-0e00-5d06-b27a-911c704f496a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -21777,7 +21999,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -21786,7 +22008,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -21880,6 +22102,9 @@
 				)
 			)
 		)
+		(path "/45a61e47-45ba-5139-825a-fa2f7b601aa8")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22068,7 +22293,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "RUN")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -22077,7 +22302,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -22171,6 +22396,9 @@
 				)
 			)
 		)
+		(path "/05e05997-31e3-5a2a-aa9a-7948866c61b3")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22315,7 +22543,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "FAN_PWM")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -22324,7 +22552,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/FAN_GATE")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -22418,6 +22646,9 @@
 				)
 			)
 		)
+		(path "/98b4a349-be31-5e71-aba9-ac57452dc894")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22608,7 +22839,7 @@
 		(pad "1" smd rect
 			(at -1.59258 0 270)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "VINT")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -22617,7 +22848,7 @@
 		(pad "2" smd rect
 			(at 1.59258 0 270)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -22711,6 +22942,9 @@
 				)
 			)
 		)
+		(path "/0b374281-b70b-57fd-b56a-b054dafc8be7")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -22899,7 +23133,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "MOTB1")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -22908,7 +23142,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "MOTB2")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -23002,6 +23236,9 @@
 				)
 			)
 		)
+		(path "/0e828e0e-3b17-55f6-a857-46cbfb47e932")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23190,7 +23427,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "VDDA")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -23199,7 +23436,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -23293,6 +23530,9 @@
 				)
 			)
 		)
+		(path "/3a1dc10b-3d45-5445-a2c1-074618532128")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23437,7 +23677,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "+5V")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -23446,7 +23686,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/ESR_A")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -23540,6 +23780,9 @@
 				)
 			)
 		)
+		(path "/604ef307-0551-5c60-a54c-1dc88b6bcf09")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23728,7 +23971,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -23737,7 +23980,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -23831,6 +24074,9 @@
 				)
 			)
 		)
+		(path "/b41e4cd5-179e-56a1-b56f-9774056a8645")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -23975,7 +24221,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -23984,7 +24230,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "VDDA")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -24078,6 +24324,9 @@
 				)
 			)
 		)
+		(path "/39d2fbef-fe30-5d1f-8982-bf306dfcd920")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24266,7 +24515,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -24275,7 +24524,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -24369,6 +24618,9 @@
 				)
 			)
 		)
+		(path "/8174fc1d-3502-56ea-92a9-20653e7af401")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24607,6 +24859,9 @@
 				)
 			)
 		)
+		(path "/e2cb7b20-b347-50d0-a023-f03c1d5a2daf")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -24772,7 +25027,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_2.29mm"
 		(layer "F.Cu")
 		(uuid "bb0f680e-775e-42fc-b983-00a674a7cf78")
 		(at 119.7094 122.0054)
@@ -24917,6 +25172,9 @@
 				)
 			)
 		)
+		(path "/7c6c5f85-9a02-52fd-b64f-c877cef7b59a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25061,7 +25319,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "/FAN_GATE")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -25070,7 +25328,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -25164,6 +25422,9 @@
 				)
 			)
 		)
+		(path "/fe1b30ad-93ce-55ea-baaf-66b83062174a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25531,6 +25792,9 @@
 				)
 			)
 		)
+		(path "/6bc28b9e-0dbc-59f8-83bc-ebd5e2d0837c")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -25719,7 +25983,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -25728,7 +25992,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -25822,6 +26086,9 @@
 				)
 			)
 		)
+		(path "/1ae7ce13-351d-54ed-b420-a6960d03d5d9")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26010,7 +26277,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "XOUT")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -26019,7 +26286,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -26113,6 +26380,9 @@
 				)
 			)
 		)
+		(path "/ce18b2b9-0ccf-5759-ab67-c66dea447da1")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26301,7 +26571,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -26310,7 +26580,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -26318,7 +26588,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_3.45mm"
 		(layer "F.Cu")
 		(uuid "c0ce3920-1641-4696-901a-e4e62f35f86b")
 		(at 88.2642 185.0482)
@@ -26463,6 +26733,9 @@
 				)
 			)
 		)
+		(path "/eff4077a-506f-5b2f-9abe-ac7080efdae0")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -26651,7 +26924,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -26660,7 +26933,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -26754,6 +27027,9 @@
 				)
 			)
 		)
+		(path "/b1528c06-779f-593b-8671-8ada36d19ccd")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27031,6 +27307,9 @@
 				)
 			)
 		)
+		(path "/494720c5-ebab-5ec4-879d-9ef9ab0c8a65")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27398,6 +27677,9 @@
 				)
 			)
 		)
+		(path "/03fedd67-3360-55f5-8c52-e52883c66c24")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27787,6 +28069,9 @@
 				)
 			)
 		)
+		(path "/18f605e5-6e8a-52e2-aee1-4771d865aaab")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -27931,7 +28216,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IR_FL")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -27940,7 +28225,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -27948,7 +28233,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_20.07mm"
 		(layer "F.Cu")
 		(uuid "cd23306b-398b-42ae-9417-952d8d0ed412")
 		(at 108.0254 133.6386)
@@ -28007,7 +28292,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_3.45mm"
 		(layer "F.Cu")
 		(uuid "d4951014-dc33-42e2-9bca-7a7ed74a9801")
 		(at 88.2642 141.7412)
@@ -28152,6 +28437,9 @@
 				)
 			)
 		)
+		(path "/7e85ddeb-d068-5d45-8d27-249d938f442e")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28390,6 +28678,9 @@
 				)
 			)
 		)
+		(path "/ceceeb0e-b60d-5ba3-8ea6-9f1bce99ccc0")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28641,6 +28932,9 @@
 				)
 			)
 		)
+		(path "/e5331ccf-f902-58aa-8bfb-a00f3011465f")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -28829,7 +29123,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "VCP")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -28838,7 +29132,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "DC-VM")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -28932,6 +29226,9 @@
 				)
 			)
 		)
+		(path "/6117608b-2a15-55c3-b2bd-704790a18787")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29120,7 +29417,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -29129,7 +29426,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -29223,6 +29520,9 @@
 				)
 			)
 		)
+		(path "/e2c4a48f-84b6-571f-af28-1cdefb62aeeb")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29411,7 +29711,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "DC-VM")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -29420,7 +29720,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -29514,6 +29814,9 @@
 				)
 			)
 		)
+		(path "/26b7539e-79d4-56f5-b64b-8593e5ffd342")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -29881,6 +30184,9 @@
 				)
 			)
 		)
+		(path "/cea31a26-27f9-5156-9838-8ea35ec8bc8a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30025,7 +30331,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "IR_SR")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -30034,7 +30340,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -30128,6 +30434,9 @@
 				)
 			)
 		)
+		(path "/b31b0914-665b-53bc-974c-565697212778")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30318,7 +30627,7 @@
 		(pad "1" smd rect
 			(at -1.59258 0 90)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -30327,7 +30636,7 @@
 		(pad "2" smd rect
 			(at 1.59258 0 90)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -30421,6 +30730,9 @@
 				)
 			)
 		)
+		(path "/66a8e9e0-fadf-5a45-85b9-1da6237a0ffe")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30647,6 +30959,9 @@
 				)
 			)
 		)
+		(path "/a8195a0e-2624-51e9-b822-454a687ee657")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -30924,6 +31239,9 @@
 				)
 			)
 		)
+		(path "/ceeb0763-4726-5ad5-b6bc-1e5d2c7b4b05")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31114,7 +31432,7 @@
 		(pad "1" smd rect
 			(at -1.59258 0)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "VCAP_2")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -31123,7 +31441,7 @@
 		(pad "2" smd rect
 			(at 1.59258 0)
 			(size 1.485011 1.727987)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -31131,7 +31449,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "neuromouse26:MountingHole_NPTH"
+	(footprint "neuromouse26:MountingHole_NPTH_2.29mm"
 		(layer "F.Cu")
 		(uuid "ec46056b-1b42-4a93-beff-471176f86c68")
 		(at 96.316 145.348)
@@ -31276,6 +31594,9 @@
 				)
 			)
 		)
+		(path "/84cc8bd5-3382-5e43-b184-50a774505de8")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31464,7 +31785,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -31473,7 +31794,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -31567,6 +31888,9 @@
 				)
 			)
 		)
+		(path "/bad5a4fc-73be-5091-ba28-1d58a98862f3")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -31755,7 +32079,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -31764,7 +32088,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -31858,6 +32182,9 @@
 				)
 			)
 		)
+		(path "/56c83df3-10c8-5949-a2e6-8cd8d68a96f3")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32002,7 +32329,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "BAT_SENSE")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -32011,7 +32338,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -32105,6 +32432,9 @@
 				)
 			)
 		)
+		(path "/65f6eefa-045a-5d45-aa6d-49fcbab487e2")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32293,7 +32623,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -32302,7 +32632,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -32396,6 +32726,9 @@
 				)
 			)
 		)
+		(path "/d37571f2-02a7-559e-ac49-1064e4992604")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32584,7 +32917,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -32593,7 +32926,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -32687,6 +33020,9 @@
 				)
 			)
 		)
+		(path "/e8c8f82d-91fd-5fec-ab90-6c1d595c19a8")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -32831,7 +33167,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "DRV_SLEEP")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -32840,7 +33176,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.132535 1.37701)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -32934,6 +33270,9 @@
 				)
 			)
 		)
+		(path "/12e949dd-4057-504a-b332-6964ea304bb0")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33122,7 +33461,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -33131,7 +33470,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -33225,6 +33564,9 @@
 				)
 			)
 		)
+		(path "/5ec8dfe0-bfee-5b76-add8-9591ea9dc01d")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr through_hole)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33502,6 +33844,9 @@
 				)
 			)
 		)
+		(path "/6a7e0c47-fed1-5e6d-a4fd-53ce93de9ad6")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33766,6 +34111,9 @@
 				)
 			)
 		)
+		(path "/2e902a6a-c478-5439-814d-17039c46816e")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -33954,7 +34302,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "3V3")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -33963,7 +34311,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 180)
 			(size 1.410004 1.35001)
-			(layers "F.Cu" "F.Mask" "F.Paste")
+			(layers "F.Cu" "F.Mask")
 			(net "GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -34060,6 +34408,9 @@
 				)
 			)
 		)
+		(path "/0a5fd591-2baf-5b68-8e09-5c56c7446bac")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -34224,6 +34575,9 @@
 				)
 			)
 		)
+		(path "/8ca6ebb3-2b47-56bc-a91a-d1d4f31884e5")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -34352,6 +34706,9 @@
 				(justify mirror)
 			)
 		)
+		(path "/9756908c-c6f9-57a4-8c60-efb3cb721666")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -34502,6 +34859,9 @@
 				)
 			)
 		)
+		(path "/4fd52eef-8c41-5fdc-b22e-1b42aadb12ed")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -34666,6 +35026,9 @@
 				)
 			)
 		)
+		(path "/a5b77b10-2e08-5cfc-b298-f304cd6ebd2f")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -34830,6 +35193,9 @@
 				)
 			)
 		)
+		(path "/a09ee7a1-c756-5778-b9ec-9403a65b3494")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -34994,6 +35360,9 @@
 				)
 			)
 		)
+		(path "/bb2028ca-ae41-55f5-9219-1e724d785013")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35182,7 +35551,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-L-VDD")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -35191,7 +35560,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-L-GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -35288,6 +35657,9 @@
 				)
 			)
 		)
+		(path "/43b1a267-a9fa-5e85-9ea5-d5dc5ca01cd8")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35476,7 +35848,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-L-VDD")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -35485,7 +35857,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-L-GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -35582,6 +35954,9 @@
 				)
 			)
 		)
+		(path "/4aa415fb-12d0-563a-92dc-671a9eb40734")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -35746,6 +36121,9 @@
 				)
 			)
 		)
+		(path "/3d22f00f-ab15-51e3-9739-55e1d4513d79")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -35934,7 +36312,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-R-VDD")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -35943,7 +36321,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-R-GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -36040,6 +36418,9 @@
 				)
 			)
 		)
+		(path "/46099631-4b0c-5d90-8146-c98284a7ff2d")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -36204,6 +36585,9 @@
 				)
 			)
 		)
+		(path "/8f0749e2-1311-51a8-bef1-fe8b132ab060")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -36368,6 +36752,9 @@
 				)
 			)
 		)
+		(path "/b7ff8217-41cc-5f1d-9ed0-b561f2eb6006")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -36532,6 +36919,9 @@
 				)
 			)
 		)
+		(path "/a856e99c-8e74-5dbb-afac-aa1600990b4c")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -36720,7 +37110,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-R-VDD")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -36729,7 +37119,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-R-GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -36826,6 +37216,9 @@
 				)
 			)
 		)
+		(path "/d47e785d-bd80-5ed9-bc1f-699eabb78364")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -36990,6 +37383,9 @@
 				)
 			)
 		)
+		(path "/14dda89c-dfcc-5716-8909-0a07f7f3d0e2")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -37154,6 +37550,9 @@
 				)
 			)
 		)
+		(path "/dee55f21-5994-5428-aa45-50756c676e6a")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -37318,6 +37717,9 @@
 				)
 			)
 		)
+		(path "/84e8df53-e4d3-5158-b5f8-e6cde5da83c6")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37506,7 +37908,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-L-VDD")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -37515,7 +37917,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 90)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-L-GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -37612,6 +38014,9 @@
 				)
 			)
 		)
+		(path "/734e8587-aa5f-5329-9d45-7695696fa32c")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
@@ -37800,7 +38205,7 @@
 		(pad "1" smd rect
 			(at -0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-R-VDD")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -37809,7 +38214,7 @@
 		(pad "2" smd rect
 			(at 0.999998 0 270)
 			(size 1.410004 1.35001)
-			(layers "B.Cu" "B.Mask" "B.Paste")
+			(layers "B.Cu" "B.Mask")
 			(net "/EX-R-GND")
 			(solder_mask_margin 0.0508)
 			(thermal_bridge_angle 45)
@@ -37906,6 +38311,9 @@
 				)
 			)
 		)
+		(path "/46141f71-0b9e-5d3b-9c53-d833ed091381")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_poly
@@ -38034,6 +38442,9 @@
 				(justify mirror)
 			)
 		)
+		(path "/3ca7907f-1a3b-5652-9524-4187873ec95e")
+		(sheetname "neuromouse26-v2")
+		(sheetfile "neuromouse26-v2.kicad_sch")
 		(attr smd)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line

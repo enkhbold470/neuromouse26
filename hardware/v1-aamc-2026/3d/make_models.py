@@ -1,6 +1,6 @@
 """Build the 3D models of the NeuroMouse26 V1 board's parts with CadQuery.
 
-    python make_models.py OUT_DIR [MODELS_JSON [DRIVETRAIN_STEP]]
+    python make_models.py OUT_DIR [MODELS_JSON [PARTS_STEP]]
 
 Every model is drawn in its own KiCad footprint's coordinates (X right,
 Y = -footprint Y, Z up from the board's top face, mm), so KiCad attaches it
@@ -8,10 +8,12 @@ with no offset or rotation.  Pad positions come from the converted footprints
 in ../kicad/neuromouse26.pretty; body sizes from the part datasheets and from
 the modules on the real robot (blue GY-6500, black-PCB ESP32-S3 module, ...).
 
-The drive train (N20 motors, brackets, 33.4 mm black wheels) is written too,
-for the assembly and the renders; it is not part of the KiCad board.  The
-EasyEDA project does not hold it: motor and wheel placement follow the four
-2.9 mm holes in the stem and are illustrative.
+The parts of the robot that are not on the KiCad board are written too, for
+the assembly and the renders: N20 motors in their green 3D-printed mount on
+top of the stem, encoder boards and wires, 33.4 mm wheels, the 2S LiPo and its
+leads, the black sleeves and paint around the IR sensors, a front skid.  The
+EasyEDA project does not hold them; they are measured from a photo of the
+robot as built (see hardware/README.md) and good to a millimetre or two.
 """
 
 import math
@@ -42,6 +44,17 @@ COL = {
     "rubber":     (0.05, 0.05, 0.05, 1.0),   # wheel tyre (black rubber, as on the robot)
     "motor_can":  (0.75, 0.76, 0.78, 1.0),
     "brass":      (0.78, 0.62, 0.32, 1.0),
+    # on the robot as built (hardware/v1-aamc-2026/renders, the user's photo)
+    "heatshrink": (0.03, 0.03, 0.03, 1.0),   # black sleeve over every IR emitter and detector
+    "paint_black": (0.02, 0.02, 0.02, 1.0),  # matte black over the front arcs, under the sensors
+    "pla_green":  (0.15, 0.70, 0.25, 1.0),   # 3D-printed motor mount
+    "lipo":       (0.78, 0.79, 0.80, 1.0),   # foil pouch cells under clear tape
+    "wire_red":   (0.80, 0.08, 0.06, 1.0),
+    "wire_black": (0.04, 0.04, 0.04, 1.0),
+    "wire_white": (0.90, 0.90, 0.90, 1.0),
+    "wire_blue":  (0.06, 0.20, 0.75, 1.0),
+    "wire_green": (0.05, 0.50, 0.30, 1.0),
+    "wire_yellow": (0.90, 0.70, 0.10, 1.0),
 }
 
 
@@ -255,12 +268,14 @@ def male_header_254(n):
     return m
 
 
-def led_horizontal(name, d, length, flange_d, flange_t, axis_z, along, pins, body_col, frame=True):
+def led_horizontal(name, d, length, flange_d, flange_t, axis_z, along, pins, body_col, frame=True, sleeve=True):
     """A T-1 / T-1 3/4 LED lying on the board.
 
     along: unit vector (model XY) from the leads towards the dome.
     pins:  model-XY positions of the two pads.
-    The flange's back face sits `start` mm from the pads, along `along`."""
+    The flange's back face sits `start` mm from the pads, along `along`.
+    sleeve: the black heat-shrink every sensor LED wears on the robot, shrunk
+    over the body and leaving the tip of the dome bare."""
     m = Model(name)
     ax, ay = along
     start = 0.6
@@ -285,6 +300,13 @@ def led_horizontal(name, d, length, flange_d, flange_t, axis_z, along, pins, bod
         (0, 0, 0), (0, 0, 1), math.degrees(math.atan2(ay, ax)))
     shell = flange.union(body).union(dome)
     m.add(body_col, place(shell))
+    if sleeve:
+        sr = flange_d / 2.0 + 0.35
+        t1 = start + flange_t + cyl_len + 0.3
+        tube = seg(start - 0.4, t1, sr)
+        neck = cq.Workplane("YZ").circle(sr).workplane(offset=1.0).circle(r * 0.82).loft().translate((t1, 0, 0))
+        neck = neck.rotate((0, 0, 0), (0, 0, 1), math.degrees(math.atan2(ay, ax)))
+        m.add("heatshrink", place(tube.union(neck)))
     # leads: up from each pad, then along the axis into the flange
     for (px, py) in pins:
         m.add("tin", box(px - 0.25, px + 0.25, py - 0.25, py + 0.25, -1.8, axis_z + 0.25))
@@ -452,10 +474,14 @@ def n20_motor(face_x, axis_y, axis_z, outward):
     s = -outward                      # direction from the face into the motor
     gb0, gb1 = face_x, face_x + s * 9.0
     mo1 = gb1 + s * 15.0
-    # gearbox: two plates and the gear stack between them
-    m.add("brass", box(min(gb0, gb0 + s * 0.8), max(gb0, gb0 + s * 0.8), axis_y - 6, axis_y + 6, axis_z - 5, axis_z + 5))
-    m.add("brass", box(min(gb1, gb1 - s * 0.8), max(gb1, gb1 - s * 0.8), axis_y - 6, axis_y + 6, axis_z - 5, axis_z + 5))
-    m.add("copper", prof(gb0 + s * 0.8, gb1 - s * 0.8, 10.5, 9.0))
+    # gearbox: brass plates with the open gear train and its pins between them
+    for xp in (gb0, gb0 + s * 4.1, gb1 - s * 0.8):
+        m.add("brass", box(min(xp, xp + s * 0.8), max(xp, xp + s * 0.8), axis_y - 6, axis_y + 6, axis_z - 5, axis_z + 5))
+    for (t0, t1, rad, dy, dz) in ((0.8, 2.0, 4.6, 0.0, 0.0), (2.0, 3.0, 3.2, 1.8, 1.2), (2.0, 3.0, 2.0, -2.6, -1.0),
+                                  (4.9, 6.2, 4.4, -0.6, 0.4), (6.2, 7.6, 2.8, 2.0, -1.3), (6.2, 8.2, 1.4, -2.4, 1.6)):
+        a0, a1 = gb0 + s * t0, gb0 + s * t1
+        m.add("steel", cq.Workplane("YZ").circle(rad).extrude(abs(a1 - a0)).translate(
+            (min(a0, a1), axis_y + dy, axis_z + dz)))
     for dy in (-4.3, 4.3):
         m.add("steel", cq.Workplane("YZ").circle(0.5).extrude(9.0).translate(
             (min(gb0, gb1), axis_y + dy, axis_z)))
@@ -471,48 +497,31 @@ def n20_motor(face_x, axis_y, axis_z, outward):
     return m
 
 
-def n20_bracket(cx, y_holes, axis_y, axis_z, board_z):
-    """Aluminium strap over the gearbox, screwed to the board at two holes."""
-    m = Model("N20-bracket")
-    t = 0.8
-    w = 6.0
-    strap = cq.Workplane("YZ").circle(6.0 + t).extrude(w).translate((cx - w / 2, axis_y, axis_z)).cut(
-        cq.Workplane("YZ").circle(6.0).extrude(w + 2).translate((cx - w / 2 - 1, axis_y, axis_z)))
-    strap = strap.intersect(box(cx - w, cx + w, axis_y - 8, axis_y + 8, axis_z - 5 - t, board_z))
-    m.add("alu", strap)
-    for y in y_holes:
-        tab = box(cx - w / 2, cx + w / 2, min(y, axis_y) - 3.0 if y < axis_y else axis_y,
-                  y + 3.0 if y > axis_y else axis_y, board_z - t, board_z)
-        tab = tab.cut(cyl_z(cx, y, 1.45, board_z - 2, board_z + 1))
-        m.add("alu", tab)
-    return m
-
-
 WHEEL_D = 33.4   # include/PinConfig.h WHEEL_DIAMETER
 
 
 def wheel(cx, cy, cz, d=WHEEL_D, width=8.0, hub_side=1):
-    """Black treaded wheel on the X axis."""
+    """N20 wheel on the X axis: black treaded rubber tyre on a white hub."""
     m = Model("wheel")
     r = d / 2.0
+    rim_r = r - 4.2
     x0 = cx - width / 2
-    tyre = cq.Workplane("YZ").circle(r).circle(r - 2.4).extrude(width).translate((x0, cy, cz))
-    for i in range(36):
-        a = 360.0 / 36 * i
-        g = box(x0 - 0.1, x0 + width + 0.1, cy - 0.35, cy + 0.35, cz + r - 0.45, cz + r + 0.2).rotate(
+    tyre = cq.Workplane("YZ").circle(r).circle(rim_r).extrude(width).translate((x0, cy, cz))
+    for i in range(48):
+        a = 360.0 / 48 * i
+        g = box(x0 - 0.1, x0 + width + 0.1, cy - 0.3, cy + 0.3, cz + r - 0.5, cz + r + 0.2).rotate(
             (cx, cy, cz), (cx + 1, cy, cz), a)
         tyre = tyre.cut(g)
     m.add("rubber", tyre)
-    rim = cq.Workplane("YZ").circle(r - 2.4).circle(3.5).extrude(width - 2.0).translate((x0 + 1.0, cy, cz))
-    for i in range(5):
-        a = 72.0 * i
-        hole = cq.Workplane("YZ").circle(3.0).extrude(width + 2).translate((x0 - 1, cy, cz + 9.0)).rotate(
-            (cx, cy, cz), (cx + 1, cy, cz), a)
-        rim = rim.cut(hole)
-    m.add("body_dark", rim)
-    hub = cq.Workplane("YZ").circle(3.5).circle(1.5).extrude(width + 2.0).translate((x0 - 1.0 if hub_side < 0 else x0,
-                                                                                    cy, cz))
-    m.add("body_dark", hub)
+    # the hub: a white disc recessed on the outer face, boss on the motor side
+    rim = cq.Workplane("YZ").circle(rim_r + 0.2).extrude(width - 1.0).translate((x0 + 0.5, cy, cz))
+    face = x0 + 0.5 if hub_side > 0 else x0 + width - 0.5
+    rim = rim.cut(cq.Workplane("YZ").circle(rim_r - 1.2).extrude(1.2).translate(
+        (face - (0 if hub_side > 0 else 1.2), cy, cz)))
+    boss_x = x0 + width - 0.6 if hub_side > 0 else x0 - 1.4
+    rim = rim.union(cq.Workplane("YZ").circle(3.6).extrude(2.0).translate((boss_x, cy, cz)))
+    rim = rim.cut(cq.Workplane("YZ").circle(1.5).extrude(width + 4).translate((x0 - 2, cy, cz)))
+    m.add("white", rim)
     return m
 
 
@@ -543,38 +552,164 @@ FOOTPRINT_MODELS = {
 }
 
 # Board geometry (mm, board frame: X right, Y towards the front, origin at the
-# EasyEDA origin, Z=0 on the board's bottom face) for the drive train.
+# EasyEDA origin, Z=0 on the board's bottom face), from the KiCad board.
 BOARD_T = 1.6
-MOTOR_HOLES_Y = (24.259, 42.259)
-MOTOR_HOLES_X = (21.809, 58.709)
-STEM_X = (17.26, 63.26)
+CX = 40.26                       # centre line of the board
+HEAD_ARCS = ((33.26, 67.26), (47.26, 67.26))   # the two R33 arcs of the head
+HEAD_R = 33.0
+
+# The robot as built (photo in hardware/README.md): N20 motors lie on top of
+# the stem in a green 3D-printed mount, gearboxes out through its sides, with
+# magnetic encoder boards on their back ends meeting in the middle.  These
+# numbers are measured from that photo (about 10 px/mm), not from a drawing.
+AXLE_Y = 30.0                    # wheel axle, mm from the stem's back edge
+AXLE_Z = 12.8                    # motor axis above the board's bottom face
+GEARBOX_FACE = 6.1               # left gearbox output face (right: mirrored)
+MOUNT_X = (14.6, 29.0)           # left motor housing of the mount (right: mirrored)
+MOUNT_Y = (17.0, 44.0)
+GROUND = AXLE_Z - WHEEL_D / 2.0
 
 
-def drivetrain():
-    axis_y = sum(MOTOR_HOLES_Y) / 2.0
-    axis_z = -0.8 - 5.0
-    a = cq.Assembly(name="drivetrain")
-    for side, (hole_x, stem_x) in enumerate(zip(MOTOR_HOLES_X, STEM_X)):
+def mirror_x(x):
+    return 2 * CX - x
+
+
+def wire(points, r=0.75, segments=9):
+    """A round wire following a spline through `points`.  The path is the
+    spline cut into straight runs with rounded corners: cylinders and tori
+    keep the STEP small, a swept spline costs ten times as much."""
+    spline = cq.Edge.makeSpline([cq.Vector(*p) for p in points])
+    pts = [spline.positionAt(i / float(segments)) for i in range(segments + 1)]
+    prof = cq.Wire.makeCircle(r, pts[0], (pts[1] - pts[0]).normalized())
+    return cq.Solid.sweep(prof, [], cq.Wire.makePolygon(pts), True, False, transitionMode="round")
+
+
+def motor_mount():
+    m = Model("motor_mount")
+    top = AXLE_Z + 6.2
+    for side in (0, 1):
+        x0, x1 = MOUNT_X if side == 0 else sorted(mirror_x(x) for x in MOUNT_X)
+        blk = box(x0, x1, MOUNT_Y[0], MOUNT_Y[1], BOARD_T, top).edges("|X and >Z").fillet(3.0)
+        tunnel = cq.Workplane("YZ").rect(12.2, 10.2).extrude(x1 - x0 + 2).translate((x0 - 1, AXLE_Y, AXLE_Z))
+        m.add("pla_green", blk.cut(tunnel))
+    # bridge between the housings behind the encoders, and the battery deck
+    m.add("pla_green", box(MOUNT_X[1], mirror_x(MOUNT_X[1]), MOUNT_Y[0], MOUNT_Y[0] + 4.0, BOARD_T, AXLE_Z - 3.5))
+    m.add("pla_green", box(MOUNT_X[1], mirror_x(MOUNT_X[1]), AXLE_Y + 8.0, MOUNT_Y[1], top - 2.0, top))
+    return m
+
+
+ENC_PITCH = 2.0
+LEFT_WIRES = ("white", "blue", "green", "yellow", "black", "red")     # front to back
+RIGHT_WIRES = ("red", "black", "yellow", "green", "blue", "white")
+
+
+def encoder(side):
+    """Magnetic encoder board on the motor's back end, with its JST PH socket."""
+    m = Model("encoder_%d" % side)
+    xb = 31.9 if side == 0 else mirror_x(32.9)
+    m.add("pcb_green", box(xb, xb + 1.0, AXLE_Y - 6.0, AXLE_Y + 6.0, AXLE_Z - 4.8, AXLE_Z + 4.8))
+    cx0 = 33.1 if side == 0 else mirror_x(37.3)
+    m.add("white", box(cx0, cx0 + 4.2, AXLE_Y - 7.5, AXLE_Y + 7.5, AXLE_Z - 3.0, AXLE_Z + 3.5))
+    return m
+
+
+def encoder_wires():
+    """Six wires from each encoder over its motor housing to the far header
+    (left encoder to H12, right encoder to H8), crossing behind the mount."""
+    m = Model("encoder_wires")
+    top = AXLE_Z + 6.2
+    for side, cols in ((0, LEFT_WIRES), (1, RIGHT_WIRES)):
+        f = (lambda x: x) if side == 0 else mirror_x
+        hdr_x = 58.8 if side == 0 else 21.72                    # H12 / H8
+        lift = 0.0 if side == 0 else 1.5                        # the right bundle crosses on top
+        for i, col in enumerate(cols):
+            y = AXLE_Y + (2.5 - i) * ENC_PITCH
+            yh = 6.86 + (2.5 - i) * 2.0                         # header socket
+            pts = [(f(35.2), y, AXLE_Z + 3.0), (f(35.2), y, AXLE_Z + 5.5),
+                   (f(31.5), y - 0.5, top + 1.6), (f(25.0), y - 3.0, top + 1.2),
+                   (f(21.0), y - 7.5, top + 0.8),
+                   (f(20.0), MOUNT_Y[0] - 1.5, top - 2.5),
+                   (f(22.5), 15.5 - 1.3 * i, 9.5 + lift),
+                   (f(32.0), 14.5 - 1.3 * i, 8.0 + lift),
+                   (f(49.0), 14.0 - 1.3 * i, 8.0 + lift),
+                   (hdr_x - 2.5 if side == 0 else hdr_x + 2.5, yh + 0.4, 9.0),
+                   (hdr_x - 0.4 if side == 0 else hdr_x + 0.4, yh, 7.6),
+                   (hdr_x, yh, 6.0)]
+            m.add("wire_" + col, wire(pts))
+    return m
+
+
+def battery():
+    """300 mAh 2S LiPo: two pouch cells taped together, resting on the mount,
+    leads to the JST PH sockets H6 (left) and H7 (right)."""
+    m = Model("battery")
+    z0 = AXLE_Z + 6.4
+    for (y0, y1, h) in ((35.7, 44.6, 6.6), (44.4, 59.0, 6.0)):
+        cell = box(20.4, 61.0, y0, y1, z0, z0 + h).edges("|X").fillet(2.9).edges("|Y").fillet(1.2)
+        m.add("lipo", cell)
+    for side, hx, sign in ((0, 14.22, 1), (1, 66.29, -1)):
+        f = (lambda x: x) if side == 0 else mirror_x
+        ex = 20.4 if side == 0 else 61.0
+        for col, dy in (("red", 1.0), ("black", -1.0)):
+            pts = [(hx, 56.26 + dy * sign, 8.2), (hx, 56.26 + dy * sign, 10.8),
+                   (f(12.4), 51.0 + dy * 0.7, 12.0), (f(10.6), 45.0 + dy * 0.7, 13.5),
+                   (f(14.0), 40.4 + dy * 0.7, z0 + 1.0), (f(18.5), 39.6 + dy * 0.7, z0 + 2.6),
+                   (ex + (0.6 if side else -0.6), 39.6 + dy * 0.7, z0 + 3.0)]
+            m.add("wire_" + col, wire(pts))
+        # the plug in the socket (jst_ph2_vertical, turned with the footprint)
+        px = hx + 0.5 * sign
+        m.add("white", box(px - 1.95, px + 1.95, 56.26 - 2.4, 56.26 + 2.4, BOARD_T + 1.0, BOARD_T + 7.4))
+    return m
+
+
+def front_arcs():
+    """Matte black over the outer band of both front arcs, where the sensors
+    lie (it keeps their light out of the board); measured from the photo."""
+    m = Model("front_arcs")
+    z0 = BOARD_T + 0.06
+
+    def width(t):          # band width (mm) at t degrees from the top of the arc
+        return 9.0 * min(1.0, max(0.0, (t - 12.0) / 20.0)) ** 0.5
+
+    for side in (0, 1):
+        (cx, cy) = HEAD_ARCS[side]
+        sgn = -1 if side == 0 else 1
+        def at(t, rad):
+            a = math.radians(90.0 - sgn * t)           # left arc sweeps 100..180 deg
+            return (cx + rad * math.cos(a), cy + rad * math.sin(a))
+        top, mid, end = at(12.0, HEAD_R), at(50.0, HEAD_R), at(90.0, HEAD_R)
+        inner = [at(t, HEAD_R - width(t)) for t in (90, 78, 66, 54, 42, 34, 28, 23, 19, 16, 14)] + [top]
+        shape = (cq.Workplane("XY").moveTo(*top).threePointArc(mid, end)
+                 .lineTo(end[0], 64.0).lineTo(end[0] - sgn * width(90.0), 64.0)
+                 .lineTo(*inner[0]).spline(inner[1:], includeCurrent=True).close()
+                 .extrude(0.04).translate((0, 0, z0)))
+        m.add("paint_black", shape)
+    return m
+
+
+def robot_parts():
+    """Everything on the robot that is not on the KiCad board: drive train,
+    motor mount, encoders and their wiring, battery, the black front arcs, skid."""
+    a = cq.Assembly(name="robot")
+    for side in (0, 1):
         outward = -1 if side == 0 else 1
-        face_x = stem_x + outward * 1.2
-        for nm, mdl in (("motor", n20_motor(face_x, axis_y, axis_z, outward)),
-                        ("bracket", n20_bracket(hole_x, MOTOR_HOLES_Y, axis_y, axis_z, 0.0)),
-                        ("wheel", wheel(face_x + outward * 5.6, axis_y, axis_z, hub_side=-outward))):
+        face_x = GEARBOX_FACE if side == 0 else mirror_x(GEARBOX_FACE)
+        for nm, mdl in (("motor", n20_motor(face_x, AXLE_Y, AXLE_Z, outward)),
+                        ("wheel", wheel(face_x + outward * 5.6, AXLE_Y, AXLE_Z, hub_side=-outward)),
+                        ("encoder", encoder(side))):
             a.add(mdl.assembly(), name="%s_%d" % (nm, side))
-        for y in MOTOR_HOLES_Y:   # M2.5 pan-head screws on top
-            a.add(cyl_z(hole_x, y, 2.25, BOARD_T, BOARD_T + 1.6).val(), name="screw_%d_%d" % (side, int(y)),
-                  color=color("steel"))
-    # Front skid: a two-wheeled mouse rests its nose on a low-friction foot.
-    # The board has no hole for one, so this stands for a glued-on skid.
-    ground = axis_z - WHEEL_D / 2.0
-    sx, sy, r = 40.26, 86.0, 2.6
-    a.add(cyl_z(sx, sy, r, ground + r, 0.0).val(), name="skid_body_dark", color=color("body_dark"))
-    a.add(cq.Workplane("XY").sphere(r).translate((sx, sy, ground + r)).val(), name="skid_white",
+    for mdl in (motor_mount(), encoder_wires(), battery(), front_arcs()):
+        a.add(mdl.assembly(), name=mdl.name)
+    # Front skid: the board's nose rests on a small nylon foot.
+    r = -GROUND / 2.0
+    sx, sy = CX, 86.0
+    a.add(cyl_z(sx, sy, r, GROUND + r, 0.0).val(), name="skid_body_dark", color=color("body_dark"))
+    a.add(cq.Workplane("XY").sphere(r).translate((sx, sy, GROUND + r)).val(), name="skid_white",
           color=color("white"))
     return a
 
 
-def main(out_dir, models_json=None, drivetrain_step=None):
+def main(out_dir, models_json=None, parts_step=None):
     """Write every model to OUT_DIR, and MODELS_JSON (footprint -> model) for
     tools/easyeda2kicad/epro2_pcb.py --models."""
     import json
@@ -591,9 +726,9 @@ def main(out_dir, models_json=None, drivetrain_step=None):
         with open(models_json, "w") as f:
             json.dump(mapping, f, indent=2, sort_keys=True)
             f.write("\n")
-    drivetrain_step = drivetrain_step or os.path.join(out_dir, "drivetrain.step")
-    drivetrain().export(drivetrain_step)
-    print("wrote", drivetrain_step)
+    parts_step = parts_step or os.path.join(out_dir, "robot-parts.step")
+    robot_parts().export(parts_step)
+    print("wrote", parts_step)
 
 
 if __name__ == "__main__":
