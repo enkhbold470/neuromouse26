@@ -1,0 +1,46 @@
+# NeuroMouse26
+
+> NeuroMouse26 is an open-source micromouse robot built on the ESP32-S3. It explores an unknown 16×16 maze with flood fill, saves the wall map to flash, and then races the shortest route it found. It placed 3rd overall at the 2026 All America Micromouse Contest (AAMC) at UCLA IEEE. The firmware (C++, Arduino on PlatformIO), the KiCad and EasyEDA hardware files and the build documentation are MIT-licensed.
+
+Key facts:
+
+- Microcontroller: ESP32-S3-WROOM (Xtensa LX7 dual-core, 240 MHz), Arduino 2.x core on PlatformIO, single translation unit (`src/main.cpp`).
+- Drive: two GA-N20 1:30 gear motors (500 RPM at 6 V) with 7 CPR magnetic quadrature encoders, DRV8833 dual H-bridge, 200 Hz 10-bit PWM.
+- Encoders are decoded in hardware by the ESP32-S3 PCNT peripheral at 4× resolution. `CELL_TICKS = 1373` ticks per 180 mm cell, measured over 15 cells.
+- Wall sensing: four SFH4545 IR emitters with TEFT4300 phototransistors (left-front, left, right, right-front), read differentially (emitter on minus emitter off) to cancel ambient light.
+- Heading: MPU-6500 gyro on I²C (0x68) with a 41 Hz low-pass filter and bias calibration before every run.
+- Control: 200 Hz position PID with trapezoidal speed profiles; steering combines gyro yaw hold, IR centering and encoder balance; spot turns close the loop on the gyro.
+- Maze solving: flood-fill BFS to the four centre cells, tie-break straight > left > right > U-turn, penalty for visited cells. The wall map is saved to ESP32 NVS; the fast run merges straight corridors into one motion.
+- Display and input: 0.96" SSD1306 OLED (I²C 0x3C), push button, buzzer, WS2812 LED, optional Bluetooth LE remote control.
+- Power: 300 mAh 2S LiPo (7.4 V).
+- Team: Enkhbold Ganbold and Yu Hong (Elijah) Chen. Independent project, not affiliated with IEEE, UCLA or the AAMC organizers.
+
+## Website
+
+- [NeuroMouse26 home page](https://enkhbold470.github.io/neuromouse26/): overview, competition clips, hardware, parts table and FAQ
+- [How to build an ESP32 micromouse](https://enkhbold470.github.io/neuromouse26/esp32-micromouse/): build guide covering parts, pin map, motors, encoders, IR sensors, gyro, motion control, flood fill, flashing and testing
+- [Full text for LLMs](https://enkhbold470.github.io/neuromouse26/llms-full.txt): the build guide and FAQ as one markdown file
+
+## Source code
+
+- [GitHub repository](https://github.com/enkhbold470/neuromouse26): firmware, test sketches, hardware files and docs
+- [README](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/README.md): project story, stack, quickstart
+- [Firmware guide (CLAUDE.md)](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/CLAUDE.md): authoritative description of the current firmware architecture, state machine and invariants
+- [Pin map: PinConfig.h](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/include/PinConfig.h): every GPIO and hardware constant
+- [Tuning values: Tuning.h](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/include/Tuning.h): every tunable constant, with tuning notes
+- [Flood fill: MicromouseMaze.h](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/include/MicromouseMaze.h): 16×16 maze grid and flood-fill BFS
+- [Move planning: Planner.h](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/include/Planner.h): wall sensing, move scripts and straight-corridor fusion
+- [Encoders: MicromouseEncoderPCNT.h](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/include/MicromouseEncoderPCNT.h): ESP32-S3 PCNT 4× quadrature decoder
+- [Main loop: main.cpp](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/src/main.cpp): hardware setup, PID controller and run state machine
+
+## Hardware
+
+- [Hardware README](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/hardware/README.md): KiCad 10 and EasyEDA projects, Gerbers, BOM, pick-and-place and STEP model of the V1 PCB robot
+- [V1 BOM (CSV)](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/hardware/v1-aamc-2026/fabrication/bom.csv): JLCPCB-ready bill of materials with LCSC part numbers
+
+## Optional
+
+- [Docs index](https://raw.githubusercontent.com/enkhbold470/neuromouse26/main/docs/00_INDEX.md): technical notes; several are historical and describe an earlier test stack (for example 20 kHz PWM and ISR encoders), so prefer PinConfig.h and Tuning.h for current values
+- [Bring-up checklists](https://github.com/enkhbold470/neuromouse26/tree/main/docs): TEST_*.md files for the motor, encoder, IMU, IR, LED and button test sketches
+- [Competition run video](https://www.youtube.com/watch?v=2M4ZANPrZ4s): full AAMC 2026 run on YouTube
+- [Project story](https://enkhy.medium.com/we-placed-3rd-at-the-all-america-micromouse-contest-heres-what-actually-mattered-a360fe9695d1): "We placed 3rd at the All America Micromouse Contest" on Medium

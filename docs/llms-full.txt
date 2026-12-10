@@ -1,0 +1,191 @@
+# NeuroMouse26
+
+> NeuroMouse26 is an open-source micromouse robot built on the ESP32-S3. It explores an unknown 16×16 maze with flood fill, saves the wall map to flash, and then races the shortest route it found. It placed 3rd overall at the 2026 All America Micromouse Contest (AAMC) at UCLA IEEE. The firmware (C++, Arduino on PlatformIO), the KiCad and EasyEDA hardware files and the build documentation are MIT-licensed.
+
+Key facts:
+
+- Microcontroller: ESP32-S3-WROOM (Xtensa LX7 dual-core, 240 MHz), Arduino 2.x core on PlatformIO, single translation unit (`src/main.cpp`).
+- Drive: two GA-N20 1:30 gear motors (500 RPM at 6 V) with 7 CPR magnetic quadrature encoders, DRV8833 dual H-bridge, 200 Hz 10-bit PWM.
+- Encoders are decoded in hardware by the ESP32-S3 PCNT peripheral at 4× resolution. `CELL_TICKS = 1373` ticks per 180 mm cell, measured over 15 cells.
+- Wall sensing: four SFH4545 IR emitters with TEFT4300 phototransistors (left-front, left, right, right-front), read differentially (emitter on minus emitter off) to cancel ambient light.
+- Heading: MPU-6500 gyro on I²C (0x68) with a 41 Hz low-pass filter and bias calibration before every run.
+- Control: 200 Hz position PID with trapezoidal speed profiles; steering combines gyro yaw hold, IR centering and encoder balance; spot turns close the loop on the gyro.
+- Maze solving: flood-fill BFS to the four centre cells, tie-break straight > left > right > U-turn, penalty for visited cells. The wall map is saved to ESP32 NVS; the fast run merges straight corridors into one motion.
+- Display and input: 0.96" SSD1306 OLED (I²C 0x3C), push button, buzzer, WS2812 LED, optional Bluetooth LE remote control.
+- Power: 300 mAh 2S LiPo (7.4 V).
+- Team: Enkhbold Ganbold and Yu Hong (Elijah) Chen. Independent project, not affiliated with IEEE, UCLA or the AAMC organizers.
+
+Website: https://enkhbold470.github.io/neuromouse26/ · Code: https://github.com/enkhbold470/neuromouse26 · License: MIT
+
+---
+
+# How to build an ESP32 micromouse
+
+By Enkhbold Ganbold and Yu Hong (Elijah) Chen · based on NeuroMouse26, 3rd overall at AAMC 2026
+
+Most open-source micromice run on STM32 chips. This guide shows how we built one on an **ESP32-S3** instead, and how it held up in a full 16×16 contest maze. Everything below matches the code in the [NeuroMouse26 repository](https://github.com/enkhbold470/neuromouse26), so you can read the guide and the source side by side.
+
+![NeuroMouse26 ESP32-S3 micromouse on protoboard, seen from above](https://enkhbold470.github.io/neuromouse26/images/web/v2-top-down-1200.webp)
+
+NeuroMouse26 V2.0: an ESP32-S3 dev board, two N20 motors, four IR pairs, an MPU-6500 and an OLED on protoboard.
+
+## Why an ESP32-S3 for a micromouse
+
+A micromouse needs to count wheel encoder pulses without missing any, drive two motors with PWM, read four analog sensors quickly, and talk to a gyro, all inside a fast control loop. The ESP32-S3 does each of these with dedicated hardware:
+
+- **PCNT** (pulse counter) decodes both quadrature encoders in hardware at 4× resolution, so no encoder interrupts compete with the control loop.
+- **LEDC** generates the motor PWM on any pin.
+- **ADC** channels read the four IR phototransistors.
+- **I²C** carries the gyro and the OLED on one shared bus.
+- A **240 MHz dual-core** Xtensa LX7 leaves plenty of headroom for a 200 Hz control loop, plus Bluetooth LE for a phone remote.
+
+It is also cheap, sold on ready-made dev boards, and programmable with Arduino on PlatformIO, which made fast iteration easy.
+
+## Parts list and pin map
+
+| Part | What we used | Notes |
+|---|---|---|
+| Microcontroller | ESP32-S3-WROOM dev board | Arduino 2.x core on PlatformIO |
+| Motors | 2 × GA-N20, 1:30, 500 RPM at 6 V | Magnetic encoder, 7 CPR on the motor shaft |
+| Motor driver | DRV8833 dual H-bridge | One channel per motor |
+| Wall sensors | 4 × SFH4545 + TEFT4300 | Narrow 950 nm emitter and phototransistor pairs |
+| Gyro | MPU-6500 | I²C address 0x68 |
+| Display | 0.96" SSD1306 OLED | I²C address 0x3C, same bus as the gyro |
+| Battery | 300 mAh 2S LiPo | 7.4 V nominal, read through a divider |
+| Input / output | Linear key switch, buzzer, WS2812 LED | Menu, chimes and status |
+
+The ESP32-S3 pin assignments from [`PinConfig.h`](https://github.com/enkhbold470/neuromouse26/blob/main/include/PinConfig.h):
+
+| Signal | GPIO | Signal | GPIO |
+|---|---|---|---|
+| Left motor IN1 / IN2 | 18 / 17 | Right motor IN3 / IN4 | 15 / 16 |
+| DRV8833 SLEEP | 41 | Battery sense (ADC) | 5 |
+| Left encoder A / B | 21 / 14 | Right encoder A / B | 38 / 39 |
+| IR receivers LF / L / R / RF | 4 / 10 / 7 / 1 | IR emitters LF / L / R / RF | 13 / 47 / 11 / 46 |
+| I²C SDA / SCL | 8 / 9 | Button / buzzer | 42 / 40 |
+| WS2812 data | 3 | Onboard RGB LED | 48 |
+
+The custom PCB version (V1) is in [`hardware/`](https://github.com/enkhbold470/neuromouse26/tree/main/hardware) as KiCad 10 and EasyEDA projects, with Gerbers, a JLCPCB BOM and pick-and-place file, and a STEP model.
+
+## Motors and the DRV8833
+
+Each N20 motor gets one DRV8833 channel. Driving forward puts PWM on one input and holds the other low (fast decay). Braking puts half duty on both inputs (slow decay), which stops the wheel quickly without locking it hard.
+
+**Motor not moving?** The DRV8833's SLEEP pin is active low. If it floats after reset, the driver ignores every PWM signal. Drive it high in `setup()` before anything else.
+
+We run the PWM at **200 Hz with 10-bit resolution**. On this DRV8833 and N20 chassis, 200 Hz gave the most torque to break the motors free from a standstill. Every stiction floor and speed cap in `Tuning.h` derives from one master knob, `BASE_BREAKAWAY_PWM`: the smallest duty that gets the robot rolling. If you change the frequency, measure it again.
+
+## Encoders with the ESP32-S3 PCNT
+
+The N20 motors carry small magnetic quadrature encoders. [`MicromouseEncoderPCNT.h`](https://github.com/enkhbold470/neuromouse26/blob/main/include/MicromouseEncoderPCNT.h) sets up one PCNT unit per wheel to count every edge of both channels (4× decoding) in hardware, so counts are never missed even while the CPU is busy.
+
+Do not trust the wheel diameter for distance. Measure it: push the robot straight along 15 cells, read the tick counts, and divide. On NeuroMouse26 that gave `CELL_TICKS = 1373` ticks per 180 mm cell. The two wheels never match exactly, so the right count is scaled by a measured `RIGHT_ENC_SCALE` (1.0028 on our robot), and all right-wheel distance math goes through one wrapper.
+
+## IR wall sensors
+
+Four emitter and receiver pairs face their walls straight on: two look forward (LF, RF) and two look sideways (L, R). Each reading is *differential*: read the receiver with the emitter off, switch the emitter on, read again, and subtract. Room light appears in both reads and cancels out, which matters in a contest hall full of lights and camera flashes.
+
+The side sensors decide whether a wall is present and keep the mouse centred. The front pair also feeds a per-centimetre lookup table that estimates the distance to the wall ahead, used to square up in dead ends.
+
+![OLED on the ESP32 micromouse showing the IR test screen with LF, RF, L, R readings and front distance in millimetres](https://enkhbold470.github.io/neuromouse26/images/web/v2-oled-ir-test-1200.webp)
+
+The OLED IR test screen: raw readings for all four sensors and the estimated front distance.
+
+## Gyro and heading
+
+The MPU-6500 gives the yaw rate. Two details made it reliable:
+
+- **Low-pass filter at 41 Hz** (DLPF setting 3), which rejects vibration from the PWM-driven motors.
+- **Bias calibration before every run.** The robot sits still for a moment, measures the gyro's zero offset, and subtracts it. Integrating the corrected rate gives the heading used for turns and for holding straight lines.
+
+## Motion control: phases, trapezoids and PID
+
+Every move is a short script of phases (at most eight) built by [`Planner.h`](https://github.com/enkhbold470/neuromouse26/blob/main/include/Planner.h). A position-PID core runs each phase at 200 Hz, timed with `micros()` and never with `delay()`.
+
+### Straight moves
+
+Straights follow a trapezoidal speed profile: speed up at a fixed acceleration, cruise, then slow down to stop exactly at the target.
+
+```
+v_accel = sqrt(2 · a · distance_done)
+v_decel = sqrt(2 · a · distance_left)
+v       = min(v_accel, v_cruise, v_decel)
+```
+
+While driving straight, a steering bias is added to one wheel and taken from the other. It is the sum of three corrections:
+
+- **Gyro yaw hold**: steer back toward the heading at the start of the phase.
+- **IR centering**: compare the side readings to their calibrated values, weighted by how sure we are that each wall exists.
+- **Encoder balance**: correct any difference between left and right distance.
+
+### Turns and dead ends
+
+Turns are spot turns: the wheels spin in opposite directions and a PID loop closes on the gyro angle. The robot always brakes to a full stop before turning, so rotation never starts with leftover speed. In a dead end it creeps forward until both front sensors read the calibrated wall distance, turns 180°, reverses 2 cm at low speed, then drives one cell out. Starting the turn from a known distance to the wall keeps it centred in the cell.
+
+## Flood-fill maze solving
+
+The maze is a 16×16 grid; the goal is the four centre cells. [`MicromouseMaze.h`](https://github.com/enkhbold470/neuromouse26/blob/main/include/MicromouseMaze.h) implements flood fill as a breadth-first search:
+
+1. Give the goal cells distance 0.
+2. Spread outward one cell at a time. A cell gets its neighbour's distance plus one, but only through openings with no known wall.
+3. At each step the mouse senses the walls around it, stores them, refloods, and moves to the open neighbour with the smallest distance.
+
+When several neighbours tie, NeuroMouse26 prefers going straight, then left, then right, then turning around, and it adds a penalty to cells it has already visited, so it explores new ground instead of circling. If the flood can't reach the goal at all, the mouse stops and reports that it is boxed in.
+
+When the mouse reaches the centre, it saves the 256-cell wall map to the ESP32's non-volatile storage (NVS). The **fast run** loads that map, plans the whole route without sensing, and merges each run of straight cells into a single trapezoidal move. Instead of braking at every cell, it speeds up along the whole corridor.
+
+## Build, flash and test
+
+Install [PlatformIO](https://platformio.org/), then:
+
+```
+git clone https://github.com/enkhbold470/neuromouse26.git
+cd neuromouse26
+pio run -e main -t upload     # build and flash the robot firmware
+pio device monitor            # serial at 115200 baud
+```
+
+Test one subsystem at a time before running the maze. Each test is its own PlatformIO environment:
+
+| Command | Checks |
+|---|---|
+| `pio run -e encoder-test -t upload` | PCNT tick counts and wheel RPM |
+| `pio run -e imu-turn -t upload` | Gyro bias and yaw |
+| `pio run -e sensor-cal -t upload` | IR sensor calibration |
+| `pio run -e wall-follow-pcnt -t upload` | Drivetrain on its own, no maze solver |
+| `pio run -e batt-volt -t upload` | Battery voltage divider |
+| `pio run -e ws2812b -t upload` | Status LED |
+| `pio run -e ble-test -t upload` | Bluetooth LE link |
+
+On the robot, the OLED menu (scrolled with a rotary encoder, selected with the button) runs Explore, Fast Run, the encoder and IR tests, a Bluetooth remote-control mode, and clears the saved maze. The gyro calibrates itself before every run. Keep `TELEMETRY = false` in `Tuning.h` for real runs: serial printing slows the control loop.
+
+## Lessons from the contest
+
+- **Iterate faster than you design.** Our custom PCB took a week per revision. The protoboard robot that placed could be rewired in fifteen minutes.
+- **Practise on a full-size maze if you can.** We practised on a 6×3 foam-board maze. On a 16×16 maze, small distance errors add up over thirty cells, so measure `CELL_TICKS` carefully.
+- **Put a screen on the robot.** At AAMC you get a few minutes between runs. The OLED showed the maze, IR values, PID state and battery with no laptop: plug in, read, go again.
+- **Start the fast run slow.** Begin with a low cruise speed, confirm the route, then raise it from the menu one step at a time.
+
+---
+
+## Frequently asked questions
+
+### What is a micromouse?
+
+A micromouse is a small autonomous robot that explores an unknown maze, usually 16×16 cells of 18 cm, finds a route from its start corner to the centre goal, and then races that route as fast as it can. Contests such as the All America Micromouse Contest score the fastest run.
+
+### Can you build a micromouse with an ESP32?
+
+Yes. NeuroMouse26 runs on an ESP32-S3: its PCNT peripheral decodes both wheel encoders in hardware, its LEDC peripheral drives the motors, and a 200 Hz position-PID loop runs in the main loop. Most open-source micromice use STM32 chips; NeuroMouse26 is an ESP32-S3 micromouse that placed 3rd overall at AAMC 2026.
+
+### Which maze-solving algorithm does NeuroMouse26 use?
+
+Flood fill. A breadth-first search computes each cell's distance to the centre goal from the walls seen so far. The robot moves to the neighbour with the lowest distance, preferring straight, then left, then right, and adds a penalty for cells it has already visited. The wall map is saved to the ESP32's flash so a later fast run can skip sensing.
+
+### What parts does an ESP32 micromouse need?
+
+NeuroMouse26 uses an ESP32-S3-WROOM, two GA-N20 1:30 gear motors with magnetic encoders, a DRV8833 motor driver, four SFH4545 infrared emitters with TEFT4300 phototransistors, an MPU-6500 gyro, a 0.96 inch SSD1306 OLED, a buzzer, a push button and a 300 mAh 2S LiPo battery. The [build guide](https://enkhbold470.github.io/neuromouse26/esp32-micromouse/#parts) has the pin map.
+
+### Is NeuroMouse26 open source?
+
+Yes, under the MIT License. The [GitHub repository](https://github.com/enkhbold470/neuromouse26) has the firmware, test sketches, KiCad and EasyEDA hardware files, Gerbers, a BOM, a STEP model and the build documentation.

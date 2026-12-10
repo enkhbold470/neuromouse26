@@ -14,7 +14,7 @@ nothing under `tools/` is required to compile `[env:main]`.
 | `vision/` | Optional OpenCV + Flask maze-vision helpers |
 | `easyeda2kicad/` | EasyEDA Pro (`.epro2`) → KiCad 10 converters used by `hardware/regenerate.sh` ([README](easyeda2kicad/README.md)) |
 | `render/` | STEP → GLB → Blender renders of the board (`step2glb.py`, `render_glb.py`) |
-| `site/` | `make_web_assets.py` builds the website's upright WebP photos, MP4 clips and share card in `docs/images/web/` |
+| `site/` | `make_web_assets.py` builds the website's upright WebP photos, MP4 clips and share card in `docs/images/web/`; `make_llms_full.py` writes `docs/llms-full.txt` from the build guide and FAQ |
 
 ## `notify_upload.py`
 
