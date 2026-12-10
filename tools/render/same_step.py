@@ -11,11 +11,10 @@ This gives every entity a hash of its own text in which each reference
 (#123, outside quoted labels) is replaced by the hash of the entity it points
 to, so the hash covers everything the entity is built from, and compares the
 two files' hashes as a multiset.  Renumbered and reordered entities compare
-equal; any changed
-coordinate, colour or name does not, and neither does a colour or name moved
-to another shape, because the record that ties them together points at
-different things.  The header timestamp and the occurrence ids are blanked
-first.
+equal; any changed coordinate, colour or name does not, and neither does a
+colour or name moved to another shape, because the record that ties them
+together points at different things.  The header timestamp and the
+occurrence ids are blanked first.
 
 hardware/regenerate.sh keeps the committed file when this says "same", so
 git only sees models that really changed.
