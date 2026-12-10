@@ -13,15 +13,18 @@ permissions:
   pages: write
   id-token: write
 
+# One deployment at a time. A newer push waits for the running deployment
+# instead of cancelling it halfway.
 concurrency:
   group: pages
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+  # Upload and deploy run as separate jobs: when deploy-pages ran in the same
+  # job, it sometimes queried the artifact list before the upload showed up
+  # ("No artifacts named github-pages were found"), and re-running that job
+  # then failed on two artifacts with the same name.
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -32,6 +35,14 @@ jobs:
         uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+
+  deploy:
+    needs: build
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
